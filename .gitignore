@@ -26,6 +26,7 @@ yarn-debug.log*
 pnpm-debug.log*
 
 # Datasets & large binary artifacts (uncomment if datasets are stored externally)
+SkeletonData.zip
 # data/datasets/intellirehabds/*
 # !data/datasets/intellirehabds/.gitkeep
 # models/random_forest/trained/*.joblib

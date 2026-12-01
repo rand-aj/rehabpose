@@ -5,7 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "REHABPOSE",
   description:
-    "Rehabilitation Exercise Evaluation System",
+    "Rehabilitasyon Egzersizi Değerlendirme Sistemi",
 };
 
 export default function RootLayout({
@@ -14,7 +14,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="tr">
       <body>{children}</body>
     </html>
   );
