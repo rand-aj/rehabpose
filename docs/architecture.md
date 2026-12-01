@@ -49,11 +49,10 @@ The repository follows a modular, domain-driven split between `Frontend/` (Next.
 
 ### Frontend Modules (`Frontend/src/modules/`)
 1. `exercise_selection` — Browse and select between Elbow Flexion and Shoulder Flexion.
-2. `exercise_instructions` — Pre-camera exercise illustration, standing posture, movement execution, and camera setup instructions.
-3. `camera` — Live webcam/smartphone capture, controls, and connection status.
-4. `calibration` — Personalized baseline ROM calibration workflow and approval state.
-5. `exercise_session` — Real-time joint angle display, repetition counter, and movement feedback.
-6. `results` — Post-session summary, repetition breakdown, and final feedback.
+2. `camera` — Live webcam/smartphone capture, controls, and connection status.
+3. `calibration` — Personalized baseline ROM calibration workflow and approval state.
+4. `exercise_session` — Real-time joint angle display, repetition counter, and movement feedback.
+5. `results` — Post-session summary, repetition breakdown, and final feedback.
 
 ### Backend Modules (`Backend/app/modules/`)
 1. `camera` — Incoming frame handling.

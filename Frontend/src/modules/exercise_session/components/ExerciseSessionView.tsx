@@ -1,3 +1,1 @@
-export function ExerciseSessionView() {
-  return null;
-}
+export { ExerciseSession as ExerciseSessionView } from "./ExerciseSession";

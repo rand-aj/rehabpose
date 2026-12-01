@@ -7,11 +7,10 @@ RehabPose follows a modular, domain-driven structure split between a Next.js fro
 ## Frontend Modules (`client/src/modules/`)
 
 1. `exercise_selection` — Browse and select rehabilitation exercises.
-2. `exercise_instructions` — Pre-camera exercise instructions, posture, and camera placement guide.
-3. `camera` — Webcam capture, controls, and connection status.
-4. `calibration` — User baseline calibration workflow and results.
-5. `exercise_session` — Real-time joint angle display, repetition counter, and movement feedback.
-6. `results` — Post-session summary, repetition breakdown, and final feedback.
+2. `camera` — Webcam capture, controls, and connection status.
+3. `calibration` — User baseline calibration workflow and results.
+4. `exercise_session` — Real-time joint angle display, repetition counter, and movement feedback.
+5. `results` — Post-session summary, repetition breakdown, and final feedback.
 
 ## Backend Modules (`server/app/modules/`)
 
