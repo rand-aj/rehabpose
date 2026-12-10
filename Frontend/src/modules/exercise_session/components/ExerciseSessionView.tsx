@@ -1,7 +1,8 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { ROUTES } from "@/core/routes";
 import "../styles/exercise-session.css";
 import { CameraQualityPanel } from "../../camera";
 import {
@@ -16,6 +17,7 @@ import {
   disposePoseLandmarker,
 } from "../services/poseLandmarkerService";
 import type {
+  CalibrationMode,
   ExerciseId,
   FeatureExtractionResult,
   LiveSessionFrame,
@@ -28,16 +30,22 @@ import { SessionControls } from "./SessionControls";
 const FRAME_INTERVAL_MS = 80; // ~12 fps to backend
 
 export function ExerciseSessionView() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const initialExercise =
     searchParams.get("exercise") === "shoulder_flexion"
       ? "shoulder_flexion"
       : "elbow_flexion";
   const [exerciseId, setExerciseId] = useState<ExerciseId>(initialExercise);
+  const [calibrationMode, setCalibrationMode] = useState<CalibrationMode>("fixed");
+  const [personalizedTargetRom, setPersonalizedTargetRom] = useState<number>(90);
+  const [physioApproved, setPhysioApproved] = useState<boolean>(false);
   const [isStreaming, setIsStreaming] = useState(false);
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [lastFrame, setLastFrame] = useState<LiveSessionFrame | null>(null);
   const [features, setFeatures] = useState<FeatureExtractionResult | null>(null);
+  const [fps, setFps] = useState<number>(0);
+  const [e2eLatencyMs, setE2eLatencyMs] = useState<number>(0);
   const [error, setError] = useState<string | null>(null);
   const [modelLoading, setModelLoading] = useState(false);
 
@@ -46,6 +54,8 @@ export function ExerciseSessionView() {
   const wsRef = useRef<WebSocket | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const frameTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const lastFrameAtRef = useRef<number | null>(null);
+  const sentTimestampsRef = useRef<number[]>([]);
   // Guard against React Strict Mode double-mount
   const startedRef = useRef(false);
 
@@ -121,6 +131,18 @@ export function ExerciseSessionView() {
         setError(frame.error);
         return;
       }
+      const now = performance.now();
+      const sentAt = sentTimestampsRef.current.shift();
+      if (sentAt !== undefined) {
+        setE2eLatencyMs(Math.round((now - sentAt) * 10) / 10);
+      }
+      if (lastFrameAtRef.current !== null) {
+        const dt = (now - lastFrameAtRef.current) / 1000;
+        if (dt > 0) {
+          setFps((prev) => (prev === 0 ? Math.round(1 / dt) : Math.round(prev * 0.8 + (1 / dt) * 0.2)));
+        }
+      }
+      lastFrameAtRef.current = now;
       setLastFrame(frame);
       if (frame.features) setFeatures(frame.features);
       if (frame.landmarks) drawLandmarks(frame.landmarks);
@@ -133,7 +155,13 @@ export function ExerciseSessionView() {
   /* ------------------------------------------------------------------ */
   const handleStart = useCallback(async () => {
     if (startedRef.current) return;
+    if (calibrationMode === "personalized" && !physioApproved) {
+      setError("Kişiselleştirilmiş ROM hedefi için fizyoterapist onayı işaretlenmelidir.");
+      return;
+    }
     startedRef.current = true;
+    sentTimestampsRef.current = [];
+    lastFrameAtRef.current = null;
 
     setError(null);
     try {
@@ -156,7 +184,11 @@ export function ExerciseSessionView() {
         };
       }
 
-      const session = await createSession(exerciseId);
+      const session = await createSession(exerciseId, {
+        calibrationMode,
+        personalizedTargetRomDeg: personalizedTargetRom,
+        physiotherapistApproved: physioApproved,
+      });
       setSessionId(session.session_id);
 
       const ws = connectWebSocket(
@@ -183,6 +215,7 @@ export function ExerciseSessionView() {
 
           const now = performance.now();
           const landmarks = detectPose(video, now);
+          sentTimestampsRef.current.push(now);
           if (landmarks && landmarks.length > 0) {
             drawLandmarks(landmarks);
             sendLandmarks(ws, landmarks, now);
@@ -210,7 +243,7 @@ export function ExerciseSessionView() {
       const msg = err instanceof Error ? err.message : String(err);
       setError(`Başlatılamadı: ${msg}`);
     }
-  }, [exerciseId, handleFrame, drawLandmarks]);
+  }, [exerciseId, calibrationMode, personalizedTargetRom, physioApproved, handleFrame, drawLandmarks]);
 
   /* ------------------------------------------------------------------ */
   /* End session                                                          */
@@ -229,9 +262,10 @@ export function ExerciseSessionView() {
     }
     if (videoRef.current) videoRef.current.srcObject = null;
 
-    if (sessionId) {
+    const endedSessionId = sessionId;
+    if (endedSessionId) {
       try {
-        await endSession(sessionId);
+        await endSession(endedSessionId);
       } catch {
         // non-critical
       }
@@ -242,13 +276,19 @@ export function ExerciseSessionView() {
     setSessionId(null);
     setLastFrame(null);
     setFeatures(null);
+    setFps(0);
+    setE2eLatencyMs(0);
 
     const canvas = canvasRef.current;
     if (canvas) {
       const ctx = canvas.getContext("2d");
       ctx?.clearRect(0, 0, canvas.width, canvas.height);
     }
-  }, [sessionId]);
+
+    if (endedSessionId) {
+      router.push(`${ROUTES.RESULTS}?sessionId=${endedSessionId}`);
+    }
+  }, [sessionId, router]);
 
   // Cleanup on unmount
   useEffect(() => {
@@ -303,9 +343,11 @@ export function ExerciseSessionView() {
       <header className="session-header">
         <h1>REHABPOSE — Canlı Seans</h1>
         {lastFrame && (
-          <span style={{ fontSize: "0.72rem", color: "#64748b" }}>
-            Gecikme: {lastFrame.latency_ms} ms
-          </span>
+          <div style={{ display: "flex", gap: "0.9rem", fontSize: "0.72rem", color: "#94a3b8" }}>
+            <span>FPS: {fps}</span>
+            <span>Sunucu: {lastFrame.latency_ms} ms</span>
+            <span>Uçtan Uca: {e2eLatencyMs} ms</span>
+          </div>
         )}
       </header>
 
@@ -454,6 +496,90 @@ export function ExerciseSessionView() {
             exerciseMatch={features?.exercise_match ?? true}
             feedbackMessage={features?.feedback_message ?? null}
           />
+
+          {/* Calibration Mode Selection (Fixed vs Personalized with Physiotherapist Approval) */}
+          <div className="feature-card">
+            <div className="feature-label">Kalibrasyon ve Hedef ROM</div>
+            <div style={{ display: "flex", gap: "0.4rem", marginTop: "0.4rem" }}>
+              <button
+                type="button"
+                disabled={isStreaming}
+                onClick={() => setCalibrationMode("fixed")}
+                style={{
+                  flex: 1,
+                  padding: "0.4rem 0.5rem",
+                  borderRadius: "0.5rem",
+                  fontSize: "0.75rem",
+                  fontWeight: 600,
+                  border: "1px solid",
+                  borderColor: calibrationMode === "fixed" ? "#38bdf8" : "#334155",
+                  background: calibrationMode === "fixed" ? "rgba(56,189,248,0.18)" : "transparent",
+                  color: calibrationMode === "fixed" ? "#e0f2fe" : "#94a3b8",
+                  cursor: isStreaming ? "not-allowed" : "pointer",
+                }}
+              >
+                Sabit Eşik
+              </button>
+              <button
+                type="button"
+                disabled={isStreaming}
+                onClick={() => setCalibrationMode("personalized")}
+                style={{
+                  flex: 1,
+                  padding: "0.4rem 0.5rem",
+                  borderRadius: "0.5rem",
+                  fontSize: "0.75rem",
+                  fontWeight: 600,
+                  border: "1px solid",
+                  borderColor: calibrationMode === "personalized" ? "#38bdf8" : "#334155",
+                  background: calibrationMode === "personalized" ? "rgba(56,189,248,0.18)" : "transparent",
+                  color: calibrationMode === "personalized" ? "#e0f2fe" : "#94a3b8",
+                  cursor: isStreaming ? "not-allowed" : "pointer",
+                }}
+              >
+                Kişiye Özel
+              </button>
+            </div>
+
+            {calibrationMode === "fixed" ? (
+              <div className="feature-sub" style={{ marginTop: "0.45rem" }}>
+                Standart hedef ROM: {exerciseId === "elbow_flexion" ? "105°" : "125°"}
+              </div>
+            ) : (
+              <div style={{ marginTop: "0.55rem", display: "flex", flexDirection: "column", gap: "0.45rem" }}>
+                <label style={{ fontSize: "0.72rem", color: "#cbd5e1" }}>
+                  Fizyoterapist Onaylı Hedef ROM (°)
+                  <input
+                    type="number"
+                    min={10}
+                    max={180}
+                    disabled={isStreaming}
+                    value={personalizedTargetRom}
+                    onChange={(e) => setPersonalizedTargetRom(Number(e.target.value))}
+                    style={{
+                      width: "100%",
+                      marginTop: "0.25rem",
+                      padding: "0.35rem 0.5rem",
+                      borderRadius: "0.4rem",
+                      border: "1px solid #334155",
+                      background: "#0f172a",
+                      color: "#f8fafc",
+                      fontSize: "0.8rem",
+                    }}
+                  />
+                </label>
+                <label style={{ display: "flex", alignItems: "center", gap: "0.4rem", fontSize: "0.72rem", color: "#cbd5e1", cursor: isStreaming ? "not-allowed" : "pointer" }}>
+                  <input
+                    type="checkbox"
+                    disabled={isStreaming}
+                    checked={physioApproved}
+                    onChange={(e) => setPhysioApproved(e.target.checked)}
+                  />
+                  <span>Fizyoterapist onayı alındı</span>
+                </label>
+              </div>
+            )}
+          </div>
 
           {/* Controls */}
           <SessionControls

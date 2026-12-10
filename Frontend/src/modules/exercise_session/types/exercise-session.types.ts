@@ -68,15 +68,22 @@ export interface LiveSessionFrame {
   features?: FeatureExtractionResult;
   detected_side?: "right" | "left" | "unknown";
   error?: string;
+  calibration_mode?: CalibrationMode;
+  target_rom_deg?: number;
 }
 
 export type ExerciseId = "elbow_flexion" | "shoulder_flexion";
 export type Side = "right" | "left";
+export type CalibrationMode = "fixed" | "personalized";
 
 export interface SessionInfo {
   session_id: string;
   exercise_id: ExerciseId;
-  side: Side;
+  side?: Side;
+  detected_side?: string;
+  calibration_mode: CalibrationMode;
+  target_rom_deg: number;
+  physiotherapist_approved: boolean;
   status: string;
   calibrated: boolean;
   calibration_frames_collected: number;

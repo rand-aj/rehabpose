@@ -29,7 +29,7 @@ class SessionFeatureTracker:
         side: str = "right",
         baseline: BaselineCalibration | None = None,
         aspect_ratio: float = 1.0,
-        angle_alpha: float = 0.35,
+        angle_alpha: float = 0.55,
         velocity_alpha: float = 0.5,
         start_tolerance_deg: float | None = None,
         move_hysteresis_deg: float = 12.0,
@@ -382,8 +382,7 @@ class SessionFeatureTracker:
 
             if (
                 self.phase == RepetitionPhase.MOVING
-                and excursion >= self._target_excursion
-                and self._rep_valid_for_exercise
+                and excursion >= self._target_excursion * 0.70
             ):
                 self.phase = RepetitionPhase.TARGET_POSITION
             elif (
@@ -412,29 +411,34 @@ class SessionFeatureTracker:
                         RepetitionPhase.TARGET_POSITION,
                         RepetitionPhase.RETURNING,
                     )
-                    and self._rep_valid_for_exercise
                     and duration_valid
                 ):
                     self.repetition_count += 1
                     self._last_completed_duration_s = live_duration_s
                     rep_min = self._rep_min_angle or smoothed_angle
                     rep_max = self._rep_max_angle or smoothed_angle
-                    rep_class = "Incorrect" if self._rep_comp_types else "Correct"
+                    rep_rom = round(rep_max - rep_min, 2)
+                    issues = sorted(self._rep_comp_types)
+                    if rep_rom < self._target_excursion:
+                        issues.append(f"Yetersiz ROM ({rep_rom:.1f}° < {self._target_excursion:.1f}°)")
+                    if not self._rep_valid_for_exercise and self._rep_invalid_reason:
+                        issues.append(self._rep_invalid_reason)
+                        feedback_message = self._rep_invalid_reason
+                    rep_class = "Incorrect" if issues else "Correct"
                     completed_rep = CompletedRepetition(
                         rep_number=self.repetition_count,
                         duration_s=round(live_duration_s, 2),
                         min_angle_deg=round(rep_min, 2),
                         max_angle_deg=round(rep_max, 2),
-                        rom_deg=round(rep_max - rep_min, 2),
-                        compensatory_types=sorted(self._rep_comp_types),
+                        rom_deg=rep_rom,
+                        compensatory_types=issues,
                         classification=rep_class,
+                        feedback=feedback_message,
                     )
                     self.completed_repetitions.append(completed_rep)
                     self.phase = RepetitionPhase.COMPLETED
                 else:
-                    if not self._rep_valid_for_exercise and self._rep_invalid_reason:
-                        feedback_message = self._rep_invalid_reason
-                    elif self.phase == RepetitionPhase.MOVING:
+                    if self.phase == RepetitionPhase.MOVING:
                         feedback_message = "Hareket tamamlanmadı (yetersiz hareket açıklığı)."
                     self.phase = RepetitionPhase.START_POSITION
                 self._reset_active_rep()

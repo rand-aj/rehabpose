@@ -1,4 +1,5 @@
 import type {
+  CalibrationMode,
   ExerciseId,
   LiveSessionFrame,
   SessionInfo,
@@ -11,12 +12,25 @@ const WS_URL =
 
 /** Create a new session on the backend. Side is auto-detected by the backend. */
 export async function createSession(
-  exerciseId: ExerciseId
+  exerciseId: ExerciseId,
+  options?: {
+    calibrationMode?: CalibrationMode;
+    personalizedTargetRomDeg?: number;
+    physiotherapistApproved?: boolean;
+  }
 ): Promise<SessionInfo> {
+  const mode = options?.calibrationMode ?? "fixed";
   const res = await fetch(`${API_URL}/sessions`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ exercise_id: exerciseId }),
+    body: JSON.stringify({
+      exercise_id: exerciseId,
+      calibration_mode: mode,
+      personalized_target_rom_deg:
+        mode === "personalized" ? options?.personalizedTargetRomDeg ?? null : null,
+      physiotherapist_approved:
+        mode === "personalized" ? Boolean(options?.physiotherapistApproved) : false,
+    }),
   });
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));

@@ -1,12 +1,14 @@
+from typing import Literal
 from pydantic import BaseModel
-from app.modules.feature_extraction.models.movement_features import FeatureExtractionResult
 
 
 class CreateSessionRequest(BaseModel):
     """Request to open an ephemeral exercise session."""
 
     exercise_id: str
-    # side is auto-detected from landmark visibility — not required from client
+    calibration_mode: Literal["fixed", "personalized"] = "fixed"
+    personalized_target_rom_deg: float | None = None
+    physiotherapist_approved: bool = False
 
 
 class SessionStatus(BaseModel):
@@ -16,8 +18,12 @@ class SessionStatus(BaseModel):
     exercise_id: str
     detected_side: str = "unknown"   # filled in after first valid frame
     status: str = "active"           # "calibrating" | "active" | "completed"
+    calibration_mode: Literal["fixed", "personalized"] = "fixed"
+    target_rom_deg: float = 105.0
+    physiotherapist_approved: bool = False
     calibrated: bool = False
     calibration_frames_collected: int = 0
     calibration_frames_required: int = 8
     repetition_count: int = 0
+    total_frames: int = 0
     visibility_warnings: int = 0

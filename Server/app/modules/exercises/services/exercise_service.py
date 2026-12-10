@@ -6,7 +6,7 @@ from app.modules.exercises.models.exercise_definition import (
 _EXERCISES: dict[str, ExerciseDefinition] = {
     "elbow_flexion": ExerciseDefinition(
         id="elbow_flexion",
-        name="Dirsek Fleksiyonu ve Ekstansiyonu",
+        name="Dirsek Fleksiyonu",
         description="Dirsek ekleminin kontrollü dikey düzlemde bükülüp açılması.",
         target_landmarks=["shoulder", "elbow", "wrist", "hip"],
         standing_posture="Üst kolunuz gövdenize yakın olacak şekilde kameraya doğru veya hafif açılı dik durun.",
@@ -26,7 +26,7 @@ _EXERCISES: dict[str, ExerciseDefinition] = {
     ),
     "shoulder_flexion": ExerciseDefinition(
         id="shoulder_flexion",
-        name="Omuz Fleksiyonu ve Ekstansiyonu",
+        name="Omuz Fleksiyonu",
         description="Düz kolun vücudun önünde ileri ve yukarı kaldırılıp yumuşakça indirilmesi.",
         target_landmarks=["shoulder", "elbow", "wrist", "hip"],
         standing_posture="Ayaklarınız omuz genişliğinde açık ve kollarınız yanlarda serbest olacak şekilde dik durun.",

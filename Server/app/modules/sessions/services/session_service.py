@@ -13,6 +13,7 @@ from app.modules.feature_extraction.models.movement_features import (
     RepetitionPhase,
 )
 from app.modules.feature_extraction.services.feature_service import SessionFeatureTracker
+from app.modules.fixed_thresholds.services.threshold_service import ThresholdService
 from app.modules.pose_estimation.models.landmark import Landmark2D
 from app.modules.pose_estimation.services.mediapipe_pose_service import MediaPipePoseService
 from app.modules.sessions.models.session import CreateSessionRequest, SessionStatus
@@ -48,11 +49,34 @@ class SessionService:
         self._detected_sides: dict[str, str] = {}
 
     def create_session(self, request: CreateSessionRequest) -> SessionStatus:
+        cfg = ThresholdService().get_thresholds(request.exercise_id)
+        if cfg is None:
+            raise ValueError(f"Unsupported exercise: {request.exercise_id}")
+
+        if request.calibration_mode == "personalized":
+            if not request.physiotherapist_approved:
+                raise ValueError(
+                    "Kişiselleştirilmiş ROM hedefi için fizyoterapist onayı gereklidir."
+                )
+            if (
+                request.personalized_target_rom_deg is None
+                or not (10.0 <= request.personalized_target_rom_deg <= 180.0)
+            ):
+                raise ValueError(
+                    "Geçerli bir kişiselleştirilmiş hedef ROM değeri (10° - 180°) giriniz."
+                )
+            target_rom = round(request.personalized_target_rom_deg, 2)
+        else:
+            target_rom = cfg.min_rom
+
         session_id = str(uuid4())
         status = SessionStatus(
             session_id=session_id,
             exercise_id=request.exercise_id,
             status="calibrating",
+            calibration_mode=request.calibration_mode,
+            target_rom_deg=target_rom,
+            physiotherapist_approved=request.physiotherapist_approved,
             calibration_frames_required=self.CALIBRATION_FRAMES_REQUIRED,
         )
         self._sessions[session_id] = status
@@ -125,10 +149,13 @@ class SessionService:
                     baseline_shoulder_elevation_ratio=0.0,
                     frames_used=1,
                 )
+            session = self._sessions.get(session_id)
+            target_excursion = session.target_rom_deg if session else None
             tracker = SessionFeatureTracker(
                 exercise_id=exercise_id,
                 side=side,
                 baseline=baseline,
+                target_excursion_deg=target_excursion,
             )
             arms[side] = tracker
         elif baseline is not None and tracker.baseline is None:
@@ -148,6 +175,7 @@ class SessionService:
             raise KeyError(f"Session not found: {session_id}")
         if session.status == "completed":
             raise ValueError("Session is already completed.")
+        session.total_frames += 1
 
         temp_side = self._detected_sides.get(session_id, "unknown")
         if temp_side == "unknown":
@@ -298,6 +326,8 @@ class SessionService:
             "visibility_ok": True,
             "pose_detected": True,
             "calibrated": True,
+            "calibration_mode": session.calibration_mode,
+            "target_rom_deg": session.target_rom_deg,
             "latency_ms": latency_ms,
             "landmarks": [lm.model_dump() for lm in pose_result.landmarks],
             "features": active_features.model_dump(),
