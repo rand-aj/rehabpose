@@ -1,0 +1,36 @@
+{
+  "status": "PASSED",
+  "total_txt_files_scanned": 2589,
+  "excluded_recordings_total": 1361,
+  "exclusion_breakdown": {
+    "gesture_outside_0_to_3": 1250,
+    "excluded_subject_202": 111
+  },
+  "usable_recordings_rows": 1228,
+  "unique_recording_ids": 1228,
+  "feature_matrix_shape": [
+    1228,
+    1579
+  ],
+  "all_values_finite": true,
+  "train_subjects_count": 20,
+  "test_subjects_count": 9,
+  "subject_overlap_count": 0,
+  "subject_202_present": false,
+  "gestures_present": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "original_labels_present": [
+    1,
+    2
+  ],
+  "target_labels_present": [
+    0,
+    1
+  ],
+  "all_frames_covered_once_verified": true,
+  "all_deltas_covered_once_verified": true
+}

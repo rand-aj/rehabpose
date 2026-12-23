@@ -4,36 +4,36 @@
 
 - **Reference:** Miron et al. (2021), *IntelliRehabDS (IRDS)—A dataset of physical rehabilitation movements*, Data, 6(5), 46. ([DOI: 10.3390/data6050046](https://doi.org/10.3390/data6050046) | [Zenodo: 10.5281/zenodo.4610859](https://doi.org/10.5281/zenodo.4610859))
 - **Capture Modality:** Microsoft Kinect v2 sensor providing 3D body joint coordinates `(X, Y, Z)` across **25 skeletal landmarks**, paired with expert-annotated movement quality labels.
-- **Participants:** **29 total participants** (14 healthy individuals, 15 patients).
+- **Participants:** **29 eligible participants** (14 healthy individuals, 15 patients; Subject `202` excluded as detailed below).
 
 ### Selected Movement Series & Class Distribution
 
-Four movement series corresponding to the two target exercises are used, totaling **1,201 raw records**:
+Four movement series corresponding to the two target exercises (`Gestures 0–3`) are used. Across all 30 original subjects there are **1,231 raw target records**; after excluding **2** exceptional/ambiguous (`Label=3`) records and Subject `202` (which had 3 raw target records: those 2 exceptional `Label=3` records plus 1 single usable `Label=2` record), **29 eligible participants** and **1,228 usable records** (`888 Correct`, `340 Incorrect`) remain:
 
 | Exercise | Side | Correct | Incorrect | Exceptional / Ambiguous | Total |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| **Elbow Flexion** | Left Arm | 206 | 43 | 0 | 249 |
-| **Elbow Flexion** | Right Arm | 231 | 40 | 0 | 271 |
-| *Elbow Flexion Subtotal* | *Both* | *437* | *83* | *0* | *520* |
-| **Shoulder Flexion** | Left Arm | 223 | 146 | 1 | 370 |
-| **Shoulder Flexion** | Right Arm | 206 | 104 | 1 | 311 |
-| *Shoulder Flexion Subtotal* | *Both* | *429* | *250* | *2* | *681* |
-| **Grand Total (Raw)** | **All** | **866** | **333** | **2** | **1,201** |
+| **Elbow Flexion** | Left Arm (`Gesture 0`) | 213 | 45 | 0 | 258 |
+| **Elbow Flexion** | Right Arm (`Gesture 1`) | 234 | 45 | 0 | 279 |
+| *Elbow Flexion Subtotal* | *Both* | *447* | *90* | *0* | *537* |
+| **Shoulder Flexion** | Left Arm (`Gesture 2`) | 229 | 146 | 0 | 375 |
+| **Shoulder Flexion** | Right Arm (`Gesture 3`) | 212 | 104 | 0 | 316 |
+| *Shoulder Flexion Subtotal* | *Both* | *441* | *250* | *0* | *691* |
+| **Grand Total (29 Eligible Subjects)** | **All** | **888** | **340** | **0** | **1,228** |
 
-- **Usable Records:** The 2 exceptional/ambiguous records are excluded, leaving **1,199 labeled records** (`866 Correct`, `333 Incorrect`).
+- **Subject `202` Exclusion:** Subject `202` contained only 3 raw target records (2 exceptional/ambiguous `Label=3` records and 1 single usable `Label=2` record in `Gesture 3`, with `0` Correct records and `0` records in `Gestures 0–2`). Excluding Subject `202` preserves the fixed **20/9 (29-participant)** split (`1,229` usable records across 30 subjects -> **1,228** usable records across 29 subjects).
 - **Binary Classification Only:** IntelliRehabDS contains **no `Incomplete` class records**. Therefore, the Random Forest model is trained strictly as a binary classifier (`Correct` vs. `Incorrect`).
 
 ### Subject-Based Train / Test Split
 
-To prevent data leakage across repetitions from the same individual, the 29 participants are split strictly at the participant level (zero overlap):
+To prevent data leakage across repetitions from the same individual, the 29 eligible participants are split strictly at the participant level (`splits/irds_split.json`, seed `42`, zero overlap):
 
-| Split | Participants | Raw Records | Usable Records | Correct | Incorrect |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Training Set** | 20 | 888 | **886** *(2 exceptional excluded)* | 589 (66.48%) | 297 (33.52%) |
-| **Testing Set** | 9 | 313 | **313** | 277 (88.50%) | 36 (11.50%) |
-| **Total** | **29** | **1,201** | **1,199** | **866** | **333** |
+| Split | Participants | Usable Records | Correct | Incorrect |
+| :--- | :---: | :---: | :---: | :---: |
+| **Training Set** | 20 | **849** | 614 (72.32%) | 235 (27.68%) |
+| **Testing Set** | 9 | **379** | 274 (72.30%) | 105 (27.70%) |
+| **Total** | **29** | **1,228** | **888 (72.31%)** | **340 (27.69%)** |
 
-Within the Training Set, **GroupKFold** cross-validation (grouped by participant) is used for preprocessing, feature selection, and hyperparameter tuning.
+Within the Training Set, 5-fold **`StratifiedGroupKFold`** cross-validation (grouped by `SubjectID`) is used for preprocessing, feature validation, and hyperparameter tuning.
 
 ---
 

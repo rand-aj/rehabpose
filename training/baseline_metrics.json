@@ -1,0 +1,389 @@
+{
+  "stage": "Stage 6 - First Random Forest Baseline",
+  "feature_set": "kinematic_v1",
+  "num_features": 80,
+  "feature_names": [
+    "angle_elbow_left_min",
+    "angle_elbow_left_max",
+    "angle_elbow_left_rom",
+    "angle_elbow_left_mean",
+    "angle_elbow_left_std",
+    "angle_elbow_right_min",
+    "angle_elbow_right_max",
+    "angle_elbow_right_rom",
+    "angle_elbow_right_mean",
+    "angle_elbow_right_std",
+    "angle_shoulder_left_min",
+    "angle_shoulder_left_max",
+    "angle_shoulder_left_rom",
+    "angle_shoulder_left_mean",
+    "angle_shoulder_left_std",
+    "angle_shoulder_right_min",
+    "angle_shoulder_right_max",
+    "angle_shoulder_right_rom",
+    "angle_shoulder_right_mean",
+    "angle_shoulder_right_std",
+    "dist_wrist_shoulder_left_min",
+    "dist_wrist_shoulder_left_max",
+    "dist_wrist_shoulder_left_range",
+    "dist_wrist_shoulder_left_mean",
+    "dist_wrist_shoulder_left_std",
+    "dist_wrist_shoulder_right_min",
+    "dist_wrist_shoulder_right_max",
+    "dist_wrist_shoulder_right_range",
+    "dist_wrist_shoulder_right_mean",
+    "dist_wrist_shoulder_right_std",
+    "dist_wrist_head_left_min",
+    "dist_wrist_head_left_max",
+    "dist_wrist_head_left_range",
+    "dist_wrist_head_left_mean",
+    "dist_wrist_head_left_std",
+    "dist_wrist_head_right_min",
+    "dist_wrist_head_right_max",
+    "dist_wrist_head_right_range",
+    "dist_wrist_head_right_mean",
+    "dist_wrist_head_right_std",
+    "temporal_elbow_left_mean_abs_diff",
+    "temporal_elbow_left_max_abs_diff",
+    "temporal_elbow_left_std_abs_diff",
+    "temporal_elbow_left_mean_abs_second_diff",
+    "temporal_elbow_right_mean_abs_diff",
+    "temporal_elbow_right_max_abs_diff",
+    "temporal_elbow_right_std_abs_diff",
+    "temporal_elbow_right_mean_abs_second_diff",
+    "temporal_shoulder_left_mean_abs_diff",
+    "temporal_shoulder_left_max_abs_diff",
+    "temporal_shoulder_left_std_abs_diff",
+    "temporal_shoulder_left_mean_abs_second_diff",
+    "temporal_shoulder_right_mean_abs_diff",
+    "temporal_shoulder_right_max_abs_diff",
+    "temporal_shoulder_right_std_abs_diff",
+    "temporal_shoulder_right_mean_abs_second_diff",
+    "comp_trunk_inclination_deg_min",
+    "comp_trunk_inclination_deg_max",
+    "comp_trunk_inclination_deg_range",
+    "comp_trunk_inclination_deg_mean",
+    "comp_trunk_inclination_deg_std",
+    "comp_trunk_lateral_lean_min",
+    "comp_trunk_lateral_lean_max",
+    "comp_trunk_lateral_lean_range",
+    "comp_trunk_lateral_lean_mean",
+    "comp_trunk_lateral_lean_std",
+    "comp_trunk_ap_lean_min",
+    "comp_trunk_ap_lean_max",
+    "comp_trunk_ap_lean_range",
+    "comp_trunk_ap_lean_mean",
+    "comp_trunk_ap_lean_std",
+    "comp_shoulder_height_asym_min",
+    "comp_shoulder_height_asym_max",
+    "comp_shoulder_height_asym_range",
+    "comp_shoulder_height_asym_mean",
+    "comp_shoulder_height_asym_std",
+    "gesture_0",
+    "gesture_1",
+    "gesture_2",
+    "gesture_3"
+  ],
+  "preprocessing": "None (verified 0 NaN/Inf; Random Forest is scale-invariant)",
+  "model_params": {
+    "n_estimators": 200,
+    "random_state": 42,
+    "n_jobs": -1,
+    "class_weight": null
+  },
+  "random_seed": 42,
+  "split_reference": "splits\\irds_split.json",
+  "software_versions": {
+    "python": "3.13.17",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "scikit_learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "internal_cv_5fold_stratified_group": {
+    "oof_aggregated": {
+      "accuracy": 0.8621908127208481,
+      "macro_precision": 0.8967763408139977,
+      "macro_recall": 0.7602571210756116,
+      "macro_f1": 0.7966475391881296,
+      "correct_precision": 0.8465829846582985,
+      "correct_recall": 0.988599348534202,
+      "correct_f1": 0.9120961682945155,
+      "incorrect_precision": 0.946969696969697,
+      "incorrect_recall": 0.5319148936170213,
+      "incorrect_f1": 0.6811989100817438,
+      "confusion_matrix_labels": [
+        "Correct (1)",
+        "Incorrect (2)"
+      ],
+      "confusion_matrix": [
+        [
+          607,
+          7
+        ],
+        [
+          110,
+          125
+        ]
+      ]
+    },
+    "fold_mean_std": {
+      "accuracy": {
+        "mean": 0.8732478389025407,
+        "std": 0.09720473204495222
+      },
+      "macro_precision": {
+        "mean": 0.8943322748710132,
+        "std": 0.06700168568164022
+      },
+      "macro_recall": {
+        "mean": 0.7768759192230617,
+        "std": 0.10397225262020504
+      },
+      "macro_f1": {
+        "mean": 0.8016610729624494,
+        "std": 0.1046060020401866
+      },
+      "correct_recall": {
+        "mean": 0.9883325277580557,
+        "std": 0.009643742372689812
+      },
+      "incorrect_recall": {
+        "mean": 0.5654193106880677,
+        "std": 0.20065982562126836
+      },
+      "correct_f1": {
+        "mean": 0.9136031780403073,
+        "std": 0.07614191360513406
+      },
+      "incorrect_f1": {
+        "mean": 0.6897189678845914,
+        "std": 0.15550827767119796
+      }
+    },
+    "per_fold": [
+      {
+        "accuracy": 0.696969696969697,
+        "macro_precision": 0.782120253164557,
+        "macro_recall": 0.682385433715221,
+        "macro_f1": 0.6616155861911814,
+        "correct_precision": 0.6392405063291139,
+        "correct_recall": 0.9711538461538461,
+        "correct_f1": 0.7709923664122137,
+        "incorrect_precision": 0.925,
+        "incorrect_recall": 0.39361702127659576,
+        "incorrect_f1": 0.5522388059701493,
+        "confusion_matrix_labels": [
+          "Correct (1)",
+          "Incorrect (2)"
+        ],
+        "confusion_matrix": [
+          [
+            101,
+            3
+          ],
+          [
+            57,
+            37
+          ]
+        ],
+        "fold": 1,
+        "val_subjects": [
+          "106",
+          "204",
+          "210"
+        ],
+        "val_samples": 198
+      },
+      {
+        "accuracy": 0.8784530386740331,
+        "macro_precision": 0.8830947511929107,
+        "macro_recall": 0.7153256704980843,
+        "macro_f1": 0.7605820105820106,
+        "correct_precision": 0.8773006134969326,
+        "correct_recall": 0.9862068965517241,
+        "correct_f1": 0.9285714285714286,
+        "incorrect_precision": 0.8888888888888888,
+        "incorrect_recall": 0.4444444444444444,
+        "incorrect_f1": 0.5925925925925926,
+        "confusion_matrix_labels": [
+          "Correct (1)",
+          "Incorrect (2)"
+        ],
+        "confusion_matrix": [
+          [
+            143,
+            2
+          ],
+          [
+            20,
+            16
+          ]
+        ],
+        "fold": 2,
+        "val_subjects": [
+          "101",
+          "107",
+          "206",
+          "209"
+        ],
+        "val_samples": 181
+      },
+      {
+        "accuracy": 0.9319727891156463,
+        "macro_precision": 0.9051258992805755,
+        "macro_recall": 0.7149332061068703,
+        "macro_f1": 0.7731481481481481,
+        "correct_precision": 0.935251798561151,
+        "correct_recall": 0.9923664122137404,
+        "correct_f1": 0.9629629629629629,
+        "incorrect_precision": 0.875,
+        "incorrect_recall": 0.4375,
+        "incorrect_f1": 0.5833333333333334,
+        "confusion_matrix_labels": [
+          "Correct (1)",
+          "Incorrect (2)"
+        ],
+        "confusion_matrix": [
+          [
+            130,
+            1
+          ],
+          [
+            9,
+            7
+          ]
+        ],
+        "fold": 3,
+        "val_subjects": [
+          "105",
+          "212",
+          "213",
+          "301"
+        ],
+        "val_samples": 147
+      },
+      {
+        "accuracy": 0.8729281767955801,
+        "macro_precision": 0.9102490421455939,
+        "macro_recall": 0.802985285795133,
+        "macro_f1": 0.8335931566534756,
+        "correct_precision": 0.8482758620689655,
+        "correct_recall": 0.9919354838709677,
+        "correct_f1": 0.9144981412639405,
+        "incorrect_precision": 0.9722222222222222,
+        "incorrect_recall": 0.6140350877192983,
+        "incorrect_f1": 0.7526881720430108,
+        "confusion_matrix_labels": [
+          "Correct (1)",
+          "Incorrect (2)"
+        ],
+        "confusion_matrix": [
+          [
+            123,
+            1
+          ],
+          [
+            22,
+            35
+          ]
+        ],
+        "fold": 4,
+        "val_subjects": [
+          "104",
+          "207",
+          "217",
+          "303",
+          "304"
+        ],
+        "val_samples": 181
+      },
+      {
+        "accuracy": 0.9859154929577465,
+        "macro_precision": 0.9910714285714286,
+        "macro_recall": 0.96875,
+        "macro_f1": 0.979366463237431,
+        "correct_precision": 0.9821428571428571,
+        "correct_recall": 1.0,
+        "correct_f1": 0.990990990990991,
+        "incorrect_precision": 1.0,
+        "incorrect_recall": 0.9375,
+        "incorrect_f1": 0.967741935483871,
+        "confusion_matrix_labels": [
+          "Correct (1)",
+          "Incorrect (2)"
+        ],
+        "confusion_matrix": [
+          [
+            110,
+            0
+          ],
+          [
+            2,
+            30
+          ]
+        ],
+        "fold": 5,
+        "val_subjects": [
+          "203",
+          "205",
+          "305",
+          "306"
+        ],
+        "val_samples": 142
+      }
+    ]
+  },
+  "train_resubstitution_reference_only": {
+    "accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "correct_precision": 1.0,
+    "correct_recall": 1.0,
+    "correct_f1": 1.0,
+    "incorrect_precision": 1.0,
+    "incorrect_recall": 1.0,
+    "incorrect_f1": 1.0,
+    "confusion_matrix_labels": [
+      "Correct (1)",
+      "Incorrect (2)"
+    ],
+    "confusion_matrix": [
+      [
+        614,
+        0
+      ],
+      [
+        0,
+        235
+      ]
+    ]
+  },
+  "frozen_test_evaluation": {
+    "accuracy": 0.8865435356200527,
+    "macro_precision": 0.8720492118415994,
+    "macro_recall": 0.8363573166492875,
+    "macro_f1": 0.851555312656556,
+    "correct_precision": 0.8996539792387543,
+    "correct_recall": 0.948905109489051,
+    "correct_f1": 0.9236234458259325,
+    "incorrect_precision": 0.8444444444444444,
+    "incorrect_recall": 0.7238095238095238,
+    "incorrect_f1": 0.7794871794871795,
+    "confusion_matrix_labels": [
+      "Correct (1)",
+      "Incorrect (2)"
+    ],
+    "confusion_matrix": [
+      [
+        260,
+        14
+      ],
+      [
+        29,
+        76
+      ]
+    ]
+  }
+}

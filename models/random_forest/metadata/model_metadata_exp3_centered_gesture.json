@@ -1,0 +1,253 @@
+{
+  "experiment": "experiment_3_centered_32_gesture",
+  "model_type": "RandomForestClassifier",
+  "preprocessing": "1) Per-frame SpineBase (joint 0) translation centering (SpineBase itself retained as 0.0 to keep 75 columns/frame); 2) Uniform temporal resampling to 32 frames via linear interpolation (2400 dims); 3) One-Hot Gesture ID over gestures 0-3 (4 dims). Total=2404 features. No kinematic feature engineering.",
+  "rf_params": {
+    "n_estimators": 200,
+    "max_depth": 12,
+    "min_samples_leaf": 5,
+    "max_features": "sqrt",
+    "class_weight": "balanced",
+    "random_state": 42
+  },
+  "target_frames": 32,
+  "n_coords_per_frame": 75,
+  "n_gesture_features": 4,
+  "n_features": 2404,
+  "train_samples": 776,
+  "test_samples": 452,
+  "cv": {
+    "method": "StratifiedGroupKFold(n_splits=5) by SubjectID on training set only",
+    "macro_f1_mean": 0.7147,
+    "macro_f1_std": 0.1492,
+    "folds": [
+      {
+        "fold": 1,
+        "val_subjects": [
+          "201",
+          "304",
+          "307"
+        ],
+        "n_samples": 163,
+        "correct_count": 90,
+        "incorrect_count": 73,
+        "accuracy": 0.8282,
+        "macro_f1": 0.8277,
+        "confusion_matrix": [
+          [
+            72,
+            1
+          ],
+          [
+            27,
+            63
+          ]
+        ]
+      },
+      {
+        "fold": 2,
+        "val_subjects": [
+          "102",
+          "203",
+          "217",
+          "305"
+        ],
+        "n_samples": 153,
+        "correct_count": 115,
+        "incorrect_count": 38,
+        "accuracy": 0.9085,
+        "macro_f1": 0.8815,
+        "confusion_matrix": [
+          [
+            33,
+            5
+          ],
+          [
+            9,
+            106
+          ]
+        ]
+      },
+      {
+        "fold": 3,
+        "val_subjects": [
+          "103",
+          "105",
+          "209",
+          "216"
+        ],
+        "n_samples": 151,
+        "correct_count": 131,
+        "incorrect_count": 20,
+        "accuracy": 0.8146,
+        "macro_f1": 0.5106,
+        "confusion_matrix": [
+          [
+            2,
+            18
+          ],
+          [
+            10,
+            121
+          ]
+        ]
+      },
+      {
+        "fold": 4,
+        "val_subjects": [
+          "104",
+          "207",
+          "214",
+          "303"
+        ],
+        "n_samples": 151,
+        "correct_count": 99,
+        "incorrect_count": 52,
+        "accuracy": 0.6821,
+        "macro_f1": 0.5623,
+        "confusion_matrix": [
+          [
+            12,
+            40
+          ],
+          [
+            8,
+            91
+          ]
+        ]
+      },
+      {
+        "fold": 5,
+        "val_subjects": [
+          "101",
+          "106",
+          "205",
+          "211",
+          "213"
+        ],
+        "n_samples": 158,
+        "correct_count": 136,
+        "incorrect_count": 22,
+        "accuracy": 0.9241,
+        "macro_f1": 0.7914,
+        "confusion_matrix": [
+          [
+            10,
+            12
+          ],
+          [
+            0,
+            136
+          ]
+        ]
+      }
+    ]
+  },
+  "train_metrics": {
+    "accuracy": 0.9897,
+    "macro_f1": 0.9868
+  },
+  "test_metrics": {
+    "accuracy": 0.7832,
+    "macro_f1": 0.6656,
+    "weighted_f1": 0.7455,
+    "macro_precision": 0.8246,
+    "macro_recall": 0.6498,
+    "confusion_matrix": [
+      [
+        43,
+        92
+      ],
+      [
+        6,
+        311
+      ]
+    ]
+  },
+  "per_gesture_test_metrics": {
+    "0": {
+      "name": "Elbow Flexion (Left)",
+      "samples": 78,
+      "accuracy": 0.9872,
+      "macro_f1": 0.4968,
+      "incorrect_precision": 0.0,
+      "incorrect_recall": 0.0,
+      "correct_precision": 0.9872,
+      "correct_recall": 1.0,
+      "confusion_matrix": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          77
+        ]
+      ]
+    },
+    "1": {
+      "name": "Elbow Flexion (Right)",
+      "samples": 83,
+      "accuracy": 0.9036,
+      "macro_f1": 0.7508,
+      "incorrect_precision": 1.0,
+      "incorrect_recall": 0.3846,
+      "correct_precision": 0.8974,
+      "correct_recall": 1.0,
+      "confusion_matrix": [
+        [
+          5,
+          8
+        ],
+        [
+          0,
+          70
+        ]
+      ]
+    },
+    "2": {
+      "name": "Shoulder Flexion (Left)",
+      "samples": 150,
+      "accuracy": 0.64,
+      "macro_f1": 0.4375,
+      "incorrect_precision": 1.0,
+      "incorrect_recall": 0.0526,
+      "correct_precision": 0.6327,
+      "correct_recall": 1.0,
+      "confusion_matrix": [
+        [
+          3,
+          54
+        ],
+        [
+          0,
+          93
+        ]
+      ]
+    },
+    "3": {
+      "name": "Shoulder Flexion (Right)",
+      "samples": 141,
+      "accuracy": 0.7518,
+      "macro_f1": 0.7345,
+      "incorrect_precision": 0.8537,
+      "incorrect_recall": 0.5469,
+      "correct_precision": 0.71,
+      "correct_recall": 0.9221,
+      "confusion_matrix": [
+        [
+          35,
+          29
+        ],
+        [
+          6,
+          71
+        ]
+      ]
+    }
+  },
+  "label_mapping": {
+    "0": "Incorrect",
+    "1": "Correct"
+  }
+}

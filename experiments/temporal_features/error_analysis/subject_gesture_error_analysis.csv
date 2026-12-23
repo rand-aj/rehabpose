@@ -1,0 +1,18 @@
+group_type,group_key,sub_key,postures,total_samples,correct_total,incorrect_total,incorrect_detected_tp,incorrect_missed_fn,incorrect_recall,correct_detected_tp,correct_missed_fp,correct_recall,mean_prob_correct_on_incorrect
+subject,107,1xx,chair;stand,48,48,0,0,0,N/A,48,0,1.0,N/A
+subject,204,2xx,chair,135,42,93,36,57,0.3871,42,0,1.0,0.5402
+subject,206,2xx,chair;stand,57,28,29,5,24,0.1724,28,0,1.0,0.541
+subject,210,2xx,wheelchair,16,15,1,0,1,0.0,15,0,1.0,0.7481
+subject,212,2xx,wheelchair,24,20,4,3,1,0.75,3,17,0.15,0.4261
+subject,215,2xx,stand,27,19,8,2,6,0.25,19,0,1.0,0.5242
+subject,301,3xx,chair;stand,48,48,0,0,0,N/A,48,0,1.0,N/A
+subject,302,3xx,chair;stand,49,49,0,0,0,N/A,49,0,1.0,N/A
+subject,306,3xx,sit;stand,48,48,0,0,0,N/A,48,0,1.0,N/A
+gesture,0,Elbow Flexion Left,chair;sit;stand;wheelchair,78,77,1,0,1,0.0,71,6,0.9221,0.705
+gesture,1,Elbow Flexion Right,chair;sit;stand;wheelchair,83,70,13,3,10,0.2308,65,5,0.9286,0.5263
+gesture,2,Shoulder Flexion Left,chair;sit;stand;wheelchair,150,93,57,18,39,0.3158,88,5,0.9462,0.5633
+gesture,3,Shoulder Flexion Right,chair;sit;stand;wheelchair,141,77,64,25,39,0.3906,76,1,0.987,0.5144
+posture,chair,,chair,240,129,111,41,70,0.3694,129,0,1.0,0.5344
+posture,sit,,sit,24,24,0,0,0,N/A,24,0,1.0,N/A
+posture,stand,,stand,148,129,19,2,17,0.1053,129,0,1.0,0.5684
+posture,wheelchair,,wheelchair,40,35,5,3,2,0.6,18,17,0.5143,0.4905

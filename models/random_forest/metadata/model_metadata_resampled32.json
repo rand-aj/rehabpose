@@ -1,0 +1,273 @@
+{
+  "experiment": "experiment_2_resampled_32",
+  "model_type": "RandomForestClassifier",
+  "preprocessing": "Uniform temporal resampling of each raw (T, 75) Kinect sequence to 32 frames via per-column linear interpolation (np.interp) over monotonically increasing timestamps [0 .. T-1]; no kinematic feature engineering, no normalization, no label information used.",
+  "target_frames": 32,
+  "n_coords_per_frame": 75,
+  "n_features": 2400,
+  "train_samples": 776,
+  "test_samples": 452,
+  "tuning": {
+    "method": "GroupKFold(n_splits=5) by SubjectID on training set only",
+    "selection_metric": "macro_f1",
+    "best_params": {
+      "n_estimators": 200,
+      "max_depth": 12,
+      "min_samples_leaf": 5
+    },
+    "best_cv_macro_f1": 0.4851,
+    "cv_results": [
+      {
+        "n_estimators": 200,
+        "max_depth": 8,
+        "min_samples_leaf": 1,
+        "cv_macro_f1_mean": 0.4378,
+        "cv_macro_f1_std": 0.1266,
+        "cv_accuracy_mean": 0.6621
+      },
+      {
+        "n_estimators": 200,
+        "max_depth": 8,
+        "min_samples_leaf": 3,
+        "cv_macro_f1_mean": 0.4571,
+        "cv_macro_f1_std": 0.0912,
+        "cv_accuracy_mean": 0.6751
+      },
+      {
+        "n_estimators": 200,
+        "max_depth": 8,
+        "min_samples_leaf": 5,
+        "cv_macro_f1_mean": 0.484,
+        "cv_macro_f1_std": 0.0638,
+        "cv_accuracy_mean": 0.6934
+      },
+      {
+        "n_estimators": 200,
+        "max_depth": 12,
+        "min_samples_leaf": 1,
+        "cv_macro_f1_mean": 0.4426,
+        "cv_macro_f1_std": 0.1259,
+        "cv_accuracy_mean": 0.6674
+      },
+      {
+        "n_estimators": 200,
+        "max_depth": 12,
+        "min_samples_leaf": 3,
+        "cv_macro_f1_mean": 0.4571,
+        "cv_macro_f1_std": 0.0912,
+        "cv_accuracy_mean": 0.6751
+      },
+      {
+        "n_estimators": 200,
+        "max_depth": 12,
+        "min_samples_leaf": 5,
+        "cv_macro_f1_mean": 0.4851,
+        "cv_macro_f1_std": 0.0637,
+        "cv_accuracy_mean": 0.6973
+      },
+      {
+        "n_estimators": 200,
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "cv_macro_f1_mean": 0.4386,
+        "cv_macro_f1_std": 0.1269,
+        "cv_accuracy_mean": 0.6634
+      },
+      {
+        "n_estimators": 200,
+        "max_depth": null,
+        "min_samples_leaf": 3,
+        "cv_macro_f1_mean": 0.4571,
+        "cv_macro_f1_std": 0.0912,
+        "cv_accuracy_mean": 0.6751
+      },
+      {
+        "n_estimators": 200,
+        "max_depth": null,
+        "min_samples_leaf": 5,
+        "cv_macro_f1_mean": 0.4851,
+        "cv_macro_f1_std": 0.0637,
+        "cv_accuracy_mean": 0.6973
+      },
+      {
+        "n_estimators": 300,
+        "max_depth": 8,
+        "min_samples_leaf": 1,
+        "cv_macro_f1_mean": 0.4359,
+        "cv_macro_f1_std": 0.1298,
+        "cv_accuracy_mean": 0.6608
+      },
+      {
+        "n_estimators": 300,
+        "max_depth": 8,
+        "min_samples_leaf": 3,
+        "cv_macro_f1_mean": 0.4457,
+        "cv_macro_f1_std": 0.1004,
+        "cv_accuracy_mean": 0.6646
+      },
+      {
+        "n_estimators": 300,
+        "max_depth": 8,
+        "min_samples_leaf": 5,
+        "cv_macro_f1_mean": 0.4685,
+        "cv_macro_f1_std": 0.0769,
+        "cv_accuracy_mean": 0.6843
+      },
+      {
+        "n_estimators": 300,
+        "max_depth": 12,
+        "min_samples_leaf": 1,
+        "cv_macro_f1_mean": 0.4368,
+        "cv_macro_f1_std": 0.1305,
+        "cv_accuracy_mean": 0.6621
+      },
+      {
+        "n_estimators": 300,
+        "max_depth": 12,
+        "min_samples_leaf": 3,
+        "cv_macro_f1_mean": 0.4421,
+        "cv_macro_f1_std": 0.1061,
+        "cv_accuracy_mean": 0.662
+      },
+      {
+        "n_estimators": 300,
+        "max_depth": 12,
+        "min_samples_leaf": 5,
+        "cv_macro_f1_mean": 0.4738,
+        "cv_macro_f1_std": 0.0815,
+        "cv_accuracy_mean": 0.6856
+      },
+      {
+        "n_estimators": 300,
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "cv_macro_f1_mean": 0.4368,
+        "cv_macro_f1_std": 0.1305,
+        "cv_accuracy_mean": 0.6621
+      },
+      {
+        "n_estimators": 300,
+        "max_depth": null,
+        "min_samples_leaf": 3,
+        "cv_macro_f1_mean": 0.4421,
+        "cv_macro_f1_std": 0.1061,
+        "cv_accuracy_mean": 0.662
+      },
+      {
+        "n_estimators": 300,
+        "max_depth": null,
+        "min_samples_leaf": 5,
+        "cv_macro_f1_mean": 0.4738,
+        "cv_macro_f1_std": 0.0815,
+        "cv_accuracy_mean": 0.6856
+      }
+    ]
+  },
+  "train_metrics": {
+    "accuracy": 0.9781,
+    "macro_f1": 0.9725
+  },
+  "test_metrics": {
+    "accuracy": 0.8097,
+    "macro_f1": 0.7507,
+    "weighted_f1": 0.7995,
+    "macro_precision": 0.789,
+    "macro_recall": 0.7325,
+    "confusion_matrix": [
+      [
+        73,
+        62
+      ],
+      [
+        24,
+        293
+      ]
+    ]
+  },
+  "per_gesture_test_metrics": {
+    "0": {
+      "name": "Elbow Flexion (Left)",
+      "samples": 78,
+      "accuracy": 0.8846,
+      "macro_f1": 0.4694,
+      "incorrect_precision": 0.0,
+      "incorrect_recall": 0.0,
+      "correct_precision": 0.9857,
+      "correct_recall": 0.8961,
+      "confusion_matrix": [
+        [
+          0,
+          1
+        ],
+        [
+          8,
+          69
+        ]
+      ]
+    },
+    "1": {
+      "name": "Elbow Flexion (Right)",
+      "samples": 83,
+      "accuracy": 0.8434,
+      "macro_f1": 0.6719,
+      "incorrect_precision": 0.5,
+      "incorrect_recall": 0.3846,
+      "correct_precision": 0.8904,
+      "correct_recall": 0.9286,
+      "confusion_matrix": [
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          65
+        ]
+      ]
+    },
+    "2": {
+      "name": "Shoulder Flexion (Left)",
+      "samples": 150,
+      "accuracy": 0.7467,
+      "macro_f1": 0.6945,
+      "incorrect_precision": 0.8065,
+      "incorrect_recall": 0.4386,
+      "correct_precision": 0.7311,
+      "correct_recall": 0.9355,
+      "confusion_matrix": [
+        [
+          25,
+          32
+        ],
+        [
+          6,
+          87
+        ]
+      ]
+    },
+    "3": {
+      "name": "Shoulder Flexion (Right)",
+      "samples": 141,
+      "accuracy": 0.8156,
+      "macro_f1": 0.8075,
+      "incorrect_precision": 0.8958,
+      "incorrect_recall": 0.6719,
+      "correct_precision": 0.7742,
+      "correct_recall": 0.9351,
+      "confusion_matrix": [
+        [
+          43,
+          21
+        ],
+        [
+          5,
+          72
+        ]
+      ]
+    }
+  },
+  "label_mapping": {
+    "0": "Incorrect",
+    "1": "Correct"
+  }
+}

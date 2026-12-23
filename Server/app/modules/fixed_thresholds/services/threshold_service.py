@@ -17,8 +17,8 @@ _DEFAULT_THRESHOLDS: dict[str, ThresholdConfig] = {
     "shoulder_flexion": ThresholdConfig(
         exercise_id="shoulder_flexion",
         start_angle_max=25.0,
-        target_peak_angle=150.0,
-        min_rom=125.0,
+        target_peak_angle=170.0,
+        min_rom=145.0,
         incomplete_peak_ratio=0.5,
         min_duration_s=0.8,
         max_duration_s=12.0,

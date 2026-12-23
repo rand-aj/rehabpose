@@ -1,0 +1,31 @@
+{
+  "selected_exp_id": "exp07_bal_d15_l3",
+  "selection_basis": "5-fold StratifiedGroupKFold on 20 training subjects (n=849) ONLY; frozen test set never touched.",
+  "model_class": "RandomForestClassifier",
+  "params": {
+    "n_estimators": 200,
+    "max_depth": 15,
+    "min_samples_split": 2,
+    "min_samples_leaf": 3,
+    "max_features": "sqrt",
+    "class_weight": "balanced",
+    "random_state": 42,
+    "n_jobs": -1
+  },
+  "classification_threshold_p_incorrect": 0.5,
+  "feature_set": "kinematic_v1",
+  "num_features": 80,
+  "split_reference": "splits/irds_split.json",
+  "cv_performance_summary": {
+    "oof_accuracy": 0.8857,
+    "oof_macro_precision": 0.8952,
+    "oof_macro_recall": 0.8133,
+    "oof_macro_f1": 0.8422,
+    "oof_correct_recall": 0.9756,
+    "oof_incorrect_recall": 0.6511,
+    "fold_macro_f1_mean": 0.8364,
+    "fold_macro_f1_std": 0.0720,
+    "fold_incorrect_recall_mean": 0.6518,
+    "fold_incorrect_recall_std": 0.1545
+  }
+}

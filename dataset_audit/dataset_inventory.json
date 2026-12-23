@@ -1,0 +1,298 @@
+{
+  "dataset_root": "models/random_forest/SkeletonData/SkeletonData",
+  "subdirectories": [
+    "RawData",
+    "Simplified"
+  ],
+  "non_txt_files": {
+    "RawData": [
+      ".DS_Store"
+    ],
+    "Simplified": [
+      ".DS_Store"
+    ]
+  },
+  "total_recordings": 2589,
+  "total_subjects": 30,
+  "subject_ids": [
+    "101",
+    "102",
+    "103",
+    "104",
+    "105",
+    "106",
+    "107",
+    "201",
+    "202",
+    "203",
+    "204",
+    "205",
+    "206",
+    "207",
+    "209",
+    "210",
+    "211",
+    "212",
+    "213",
+    "214",
+    "215",
+    "216",
+    "217",
+    "301",
+    "302",
+    "303",
+    "304",
+    "305",
+    "306",
+    "307"
+  ],
+  "gesture_ids": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+  ],
+  "labels": [
+    "1",
+    "2",
+    "3"
+  ],
+  "postures": [
+    "Stand-frame",
+    "chair",
+    "sit",
+    "stand",
+    "wheelchair"
+  ],
+  "total_frames_simplified": 228301,
+  "total_frames_raw": 228325,
+  "joints_per_frame": 25,
+  "joint_order_verified_from_raw": [
+    [],
+    [
+      "SpineBase",
+      "SpineMid",
+      "Neck",
+      "Head",
+      "ShoulderLeft",
+      "ElbowLeft",
+      "WristLeft",
+      "HandLeft",
+      "ShoulderRight",
+      "ElbowRight",
+      "WristRight",
+      "HandRight",
+      "HipLeft",
+      "KneeLeft",
+      "AnkleLeft",
+      "FootLeft",
+      "HipRight",
+      "KneeRight",
+      "AnkleRight",
+      "FootRight",
+      "SpineShoulder",
+      "HandTipLeft",
+      "ThumbLeft",
+      "HandTipRight",
+      "ThumbRight"
+    ]
+  ],
+  "num_distinct_joint_orders": 2,
+  "raw_version_headers": {
+    "Version0.1": 2589
+  },
+  "raw_tracking_states": {
+    "Tracked": 5450804,
+    "Inferred": 256712,
+    "NotTracked": 9
+  },
+  "raw_vs_simp_first_frame_max_abs_diff": 0.0,
+  "raw_vs_simp_checked_files": 2582,
+  "coordinate_ranges_simplified": {
+    "X": [
+      -1.139438,
+      1.101535
+    ],
+    "Y": [
+      -1.093642,
+      1.535726
+    ],
+    "Z": [
+      0.0,
+      3.52355
+    ]
+  },
+  "head_y_minus_spinebase_y_mean": 0.6843635797167436,
+  "head_y_minus_spinebase_y_min": -0.0652246,
+  "frame_count_stats": {
+    "min": 13,
+    "p05": 34,
+    "p25": 50,
+    "median": 64,
+    "mean": 88.18,
+    "std": 136.0,
+    "p75": 89,
+    "p95": 200,
+    "max": 4736
+  },
+  "label_counts": {
+    "1": 2047,
+    "2": 530,
+    "3": 12
+  },
+  "gesture_counts": {
+    "0": 258,
+    "1": 279,
+    "2": 376,
+    "3": 318,
+    "4": 277,
+    "5": 257,
+    "6": 260,
+    "7": 274,
+    "8": 290
+  },
+  "posture_counts": {
+    "Stand-frame": 52,
+    "chair": 844,
+    "sit": 110,
+    "stand": 1222,
+    "wheelchair": 361
+  },
+  "quality_checks": {
+    "empty_simplified_files": [],
+    "empty_raw_files": [],
+    "col_count_anomalies": [],
+    "invalid_numeric_files": [],
+    "nan_inf_files": [],
+    "raw_frame_count_mismatches": [
+      [
+        "204_18_3_1_2_chair.txt",
+        45,
+        46
+      ],
+      [
+        "204_18_3_2_2_chair.txt",
+        64,
+        65
+      ],
+      [
+        "204_18_3_3_2_chair.txt",
+        49,
+        50
+      ],
+      [
+        "204_18_3_4_2_chair.txt",
+        59,
+        60
+      ],
+      [
+        "204_18_3_5_2_chair.txt",
+        54,
+        55
+      ],
+      [
+        "204_18_3_6_2_chair.txt",
+        64,
+        65
+      ],
+      [
+        "204_18_3_7_2_chair.txt",
+        44,
+        45
+      ],
+      [
+        "205_18_1_10_1_stand.txt",
+        20,
+        21
+      ],
+      [
+        "205_18_1_11_1_stand.txt",
+        24,
+        25
+      ],
+      [
+        "205_18_1_12_1_stand.txt",
+        25,
+        26
+      ],
+      [
+        "205_18_1_13_1_stand.txt",
+        16,
+        17
+      ],
+      [
+        "205_18_1_14_1_stand.txt",
+        24,
+        25
+      ],
+      [
+        "205_18_1_15_1_stand.txt",
+        21,
+        22
+      ],
+      [
+        "205_18_1_16_2_stand.txt",
+        25,
+        26
+      ],
+      [
+        "205_18_1_17_2_stand.txt",
+        23,
+        24
+      ],
+      [
+        "205_18_1_1_1_stand.txt",
+        26,
+        27
+      ],
+      [
+        "205_18_1_2_1_stand.txt",
+        20,
+        21
+      ],
+      [
+        "205_18_1_3_1_stand.txt",
+        30,
+        31
+      ],
+      [
+        "205_18_1_4_1_stand.txt",
+        29,
+        30
+      ],
+      [
+        "205_18_1_5_1_stand.txt",
+        34,
+        35
+      ],
+      [
+        "205_18_1_6_1_stand.txt",
+        24,
+        25
+      ],
+      [
+        "205_18_1_7_1_stand.txt",
+        30,
+        31
+      ],
+      [
+        "205_18_1_8_1_stand.txt",
+        29,
+        30
+      ],
+      [
+        "205_18_1_9_1_stand.txt",
+        25,
+        26
+      ]
+    ],
+    "duplicate_simplified_content_groups": [],
+    "duplicate_raw_content_groups": [],
+    "short_recordings_lt_10_frames": []
+  }
+}

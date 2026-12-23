@@ -28,7 +28,7 @@ class Settings:
         )
     )
     model_path: str = os.getenv(
-        "MODEL_PATH", "../models/random_forest/trained/random_forest.joblib"
+        "MODEL_PATH", "../evaluation/final_model.joblib"
     )
 
 

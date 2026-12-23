@@ -137,10 +137,6 @@ export function ExerciseSessionView() {
 
     setError(null);
     try {
-      setModelLoading(true);
-      await initPoseLandmarker();
-      setModelLoading(false);
-
       const stream = await navigator.mediaDevices.getUserMedia({
         video: { width: 640, height: 480, facingMode: "user" },
         audio: false,
@@ -156,7 +152,12 @@ export function ExerciseSessionView() {
         };
       }
 
-      const session = await createSession(exerciseId);
+      setModelLoading(true);
+      const [, session] = await Promise.all([
+        initPoseLandmarker(),
+        createSession(exerciseId),
+      ]);
+      setModelLoading(false);
       setSessionId(session.session_id);
 
       const ws = connectWebSocket(
@@ -250,8 +251,9 @@ export function ExerciseSessionView() {
     }
   }, [sessionId]);
 
-  // Cleanup on unmount
+  // Pre-warm PoseLandmarker and clean up on unmount
   useEffect(() => {
+    initPoseLandmarker().catch(() => {});
     return () => {
       if (frameTimerRef.current) clearInterval(frameTimerRef.current);
       wsRef.current?.close();

@@ -6,20 +6,20 @@ from app.modules.camera_quality_validation.models.validation_result import (
     CriterionResult,
     ValidationStatus,
 )
-from app.modules.camera_quality_validation.validators.angle_validator import (
+from app.modules.camera_quality_validation.validators.kamera_acisi_dogrulayici import (
     validate_camera_angle,
 )
-from app.modules.camera_quality_validation.validators.distance_validator import (
+from app.modules.camera_quality_validation.validators.kamera_mesafesi_dogrulayici import (
     validate_distance,
 )
-from app.modules.camera_quality_validation.validators.landmark_validator import (
+from app.modules.camera_quality_validation.validators.eklem_noktasi_gorunurlugu_dogrulayici import (
     get_required_indices_for_exercise,
     validate_landmark_visibility,
 )
-from app.modules.camera_quality_validation.validators.lighting_validator import (
+from app.modules.camera_quality_validation.validators.isik_kosullari_dogrulayici import (
     validate_lighting,
 )
-from app.modules.camera_quality_validation.validators.occlusion_validator import (
+from app.modules.camera_quality_validation.validators.kismi_ortulme_dogrulayici import (
     validate_occlusion,
 )
 from app.modules.pose_estimation.models.landmark import Landmark2D

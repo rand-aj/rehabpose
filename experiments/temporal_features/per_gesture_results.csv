@@ -1,0 +1,5 @@
+gesture_id,gesture_name,total_samples,incorrect_count,correct_count,accuracy,macro_f1,incorrect_precision,incorrect_recall,incorrect_f1,correct_precision,correct_recall,correct_f1,confusion_matrix,note
+0,Elbow Flexion Left,78,1,77,0.9103,0.4765,0.0,0.0,0.0,0.9861,0.9221,0.953,"[[0, 1], [6, 71]]",Small minority class sample size (Incorrect=1); insufficient to judge minority-class performance reliably.
+1,Elbow Flexion Right,83,13,70,0.8193,0.5911,0.375,0.2308,0.2857,0.8667,0.9286,0.8966,"[[3, 10], [5, 65]]",
+2,Shoulder Flexion Left,150,57,93,0.7067,0.625,0.7826,0.3158,0.45,0.6929,0.9462,0.8,"[[18, 39], [5, 88]]",
+3,Shoulder Flexion Right,141,64,77,0.7163,0.6736,0.9615,0.3906,0.5556,0.6609,0.987,0.7917,"[[25, 39], [1, 76]]",

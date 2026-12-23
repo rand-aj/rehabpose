@@ -1,0 +1,214 @@
+{
+  "overall": {
+    "n_samples": 452,
+    "accuracy": 0.7655,
+    "macro_precision": 0.7507,
+    "macro_recall": 0.6436,
+    "macro_f1": 0.6573,
+    "weighted_f1": 0.7348,
+    "per_class": {
+      "Incorrect": {
+        "label": 0,
+        "precision": 0.7302,
+        "recall": 0.3407,
+        "f1": 0.4646,
+        "support": 135
+      },
+      "Correct": {
+        "label": 1,
+        "precision": 0.7712,
+        "recall": 0.9464,
+        "f1": 0.8499,
+        "support": 317
+      }
+    },
+    "confusion_matrix": [
+      [
+        46,
+        89
+      ],
+      [
+        17,
+        300
+      ]
+    ],
+    "confusion_matrix_labels": [
+      "Incorrect",
+      "Correct"
+    ]
+  },
+  "per_gesture": {
+    "0": {
+      "gesture_id": 0,
+      "gesture_name": "Elbow Flexion Left",
+      "metrics": {
+        "n_samples": 78,
+        "accuracy": 0.9103,
+        "macro_precision": 0.4931,
+        "macro_recall": 0.461,
+        "macro_f1": 0.4765,
+        "weighted_f1": 0.9408,
+        "per_class": {
+          "Incorrect": {
+            "label": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "Correct": {
+            "label": 1,
+            "precision": 0.9861,
+            "recall": 0.9221,
+            "f1": 0.953,
+            "support": 77
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            1
+          ],
+          [
+            6,
+            71
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "Incorrect",
+          "Correct"
+        ]
+      },
+      "note": "Small minority class sample size (Incorrect=1); insufficient to judge minority-class performance reliably."
+    },
+    "1": {
+      "gesture_id": 1,
+      "gesture_name": "Elbow Flexion Right",
+      "metrics": {
+        "n_samples": 83,
+        "accuracy": 0.8193,
+        "macro_precision": 0.6208,
+        "macro_recall": 0.5797,
+        "macro_f1": 0.5911,
+        "weighted_f1": 0.8009,
+        "per_class": {
+          "Incorrect": {
+            "label": 0,
+            "precision": 0.375,
+            "recall": 0.2308,
+            "f1": 0.2857,
+            "support": 13
+          },
+          "Correct": {
+            "label": 1,
+            "precision": 0.8667,
+            "recall": 0.9286,
+            "f1": 0.8966,
+            "support": 70
+          }
+        },
+        "confusion_matrix": [
+          [
+            3,
+            10
+          ],
+          [
+            5,
+            65
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "Incorrect",
+          "Correct"
+        ]
+      },
+      "note": ""
+    },
+    "2": {
+      "gesture_id": 2,
+      "gesture_name": "Shoulder Flexion Left",
+      "metrics": {
+        "n_samples": 150,
+        "accuracy": 0.7067,
+        "macro_precision": 0.7378,
+        "macro_recall": 0.631,
+        "macro_f1": 0.625,
+        "weighted_f1": 0.667,
+        "per_class": {
+          "Incorrect": {
+            "label": 0,
+            "precision": 0.7826,
+            "recall": 0.3158,
+            "f1": 0.45,
+            "support": 57
+          },
+          "Correct": {
+            "label": 1,
+            "precision": 0.6929,
+            "recall": 0.9462,
+            "f1": 0.8,
+            "support": 93
+          }
+        },
+        "confusion_matrix": [
+          [
+            18,
+            39
+          ],
+          [
+            5,
+            88
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "Incorrect",
+          "Correct"
+        ]
+      },
+      "note": ""
+    },
+    "3": {
+      "gesture_id": 3,
+      "gesture_name": "Shoulder Flexion Right",
+      "metrics": {
+        "n_samples": 141,
+        "accuracy": 0.7163,
+        "macro_precision": 0.8112,
+        "macro_recall": 0.6888,
+        "macro_f1": 0.6736,
+        "weighted_f1": 0.6845,
+        "per_class": {
+          "Incorrect": {
+            "label": 0,
+            "precision": 0.9615,
+            "recall": 0.3906,
+            "f1": 0.5556,
+            "support": 64
+          },
+          "Correct": {
+            "label": 1,
+            "precision": 0.6609,
+            "recall": 0.987,
+            "f1": 0.7917,
+            "support": 77
+          }
+        },
+        "confusion_matrix": [
+          [
+            25,
+            39
+          ],
+          [
+            1,
+            76
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "Incorrect",
+          "Correct"
+        ]
+      },
+      "note": ""
+    }
+  }
+}

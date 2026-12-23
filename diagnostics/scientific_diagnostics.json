@@ -1,0 +1,108 @@
+{
+  "saved_model_on_2xx_test_only": {
+    "n_samples": 186,
+    "n_correct": 81,
+    "n_incorrect": 105,
+    "accuracy": 0.8225806451612904,
+    "macro_f1": 0.8187616263619453,
+    "correct_recall": 0.7777777777777778,
+    "incorrect_recall": 0.8571428571428571,
+    "pr_auc_incorrect": 0.89785544093957
+  },
+  "trained_within_2xx_only": {
+    "train_samples": 427,
+    "test_samples": 186,
+    "accuracy": 0.7741935483870968,
+    "macro_f1": 0.7689577664734414,
+    "correct_recall": 0.7160493827160493,
+    "incorrect_recall": 0.819047619047619,
+    "pr_auc_incorrect": 0.851078276362472
+  },
+  "leave_one_cohort_out_2xx_to_1xx_3xx": {
+    "train_2xx_samples": 613,
+    "test_1xx_3xx_samples": 615,
+    "test_1xx_3xx_correct": 613,
+    "test_1xx_3xx_incorrect": 2,
+    "correct_recall_on_1xx_3xx": 0.99836867862969,
+    "false_positives_on_1xx_3xx": 1,
+    "incorrect_detected_out_of_2": 1
+  },
+  "subject_cluster_bootstrap_95ci": {
+    "n_resamples": 1999,
+    "pr_auc_incorrect_point": 0.8747,
+    "accuracy_95ci": [
+      0.829,
+      0.9693
+    ],
+    "macro_f1_95ci": [
+      0.691,
+      0.9377
+    ],
+    "correct_recall_95ci": [
+      0.8033,
+      0.9944
+    ],
+    "incorrect_recall_95ci": [
+      0.48,
+      0.9409
+    ],
+    "pr_auc_incorrect_95ci": [
+      0.4657,
+      0.922
+    ]
+  },
+  "lr_and_nested_cv_on_train": {
+    "logistic_regression_5fold_oof": {
+      "accuracy": 0.8622,
+      "macro_f1": 0.8253,
+      "incorrect_recall": 0.7277
+    },
+    "nested_cv_rf_5x4_oof": {
+      "accuracy": 0.8834,
+      "macro_f1": 0.8378,
+      "incorrect_recall": 0.6383
+    }
+  },
+  "top10_permutation_importance_macro_f1": [
+    [
+      "dist_wrist_head_left_std",
+      0.01237
+    ],
+    [
+      "angle_shoulder_right_std",
+      0.00918
+    ],
+    [
+      "angle_elbow_left_std",
+      0.00741
+    ],
+    [
+      "dist_wrist_head_right_std",
+      0.00697
+    ],
+    [
+      "comp_trunk_inclination_deg_range",
+      0.00572
+    ],
+    [
+      "angle_shoulder_right_mean",
+      0.00517
+    ],
+    [
+      "angle_elbow_right_max",
+      0.00477
+    ],
+    [
+      "dist_wrist_shoulder_left_std",
+      0.00435
+    ],
+    [
+      "temporal_shoulder_left_mean_abs_diff",
+      0.00413
+    ],
+    [
+      "dist_wrist_head_right_min",
+      0.00391
+    ]
+  ]
+}

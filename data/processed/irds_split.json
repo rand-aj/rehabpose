@@ -1,0 +1,37 @@
+{
+  "dataset": "IntelliRehabDS (Simplified)",
+  "target_gestures": {
+    "0": "Elbow Flexion (Left)",
+    "1": "Elbow Flexion (Right)",
+    "2": "Shoulder Flexion (Left)",
+    "3": "Shoulder Flexion (Right)"
+  },
+  "label_mapping": {
+    "1": "Correct",
+    "2": "Incorrect"
+  },
+  "excluded_labels": ["3"],
+  "excluded_subjects": {
+    "202": "Only 3 raw records in target gestures (2 exceptional/ambiguous, 1 single usable record); excluded to keep 29 participants."
+  },
+  "random_seed": 42,
+  "train_subjects": [
+    "101", "102", "103", "104", "105", "106",
+    "201", "203", "205", "207", "209", "211", "213", "214", "216", "217",
+    "303", "304", "305", "307"
+  ],
+  "test_subjects": [
+    "107",
+    "204", "206", "210", "212", "215",
+    "301", "302", "306"
+  ],
+  "summary": {
+    "total_participants": 29,
+    "train_participants": 20,
+    "test_participants": 9,
+    "overlap_count": 0,
+    "train_records": {"total": 776, "correct": 571, "incorrect": 205},
+    "test_records": {"total": 452, "correct": 317, "incorrect": 135},
+    "total_usable_records": 1228
+  }
+}

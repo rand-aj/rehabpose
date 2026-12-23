@@ -1,0 +1,90 @@
+{
+  "total_wheelchair_recordings": 230,
+  "excluded_label_3_count": 0,
+  "correct_recordings": 107,
+  "incorrect_recordings": 123,
+  "unique_subjects_count": 6,
+  "unique_subjects": [
+    "201",
+    "203",
+    "209",
+    "210",
+    "212",
+    "217"
+  ],
+  "subjects_with_both_classes_count": 6,
+  "subjects_with_both_classes": [
+    "201",
+    "203",
+    "209",
+    "210",
+    "212",
+    "217"
+  ],
+  "per_subject_breakdown": {
+    "201": {
+      "correct": 19,
+      "incorrect": 73,
+      "total": 92,
+      "gestures": {
+        "0": 13,
+        "1": 16,
+        "2": 46,
+        "3": 17
+      }
+    },
+    "203": {
+      "correct": 8,
+      "incorrect": 30,
+      "total": 38,
+      "gestures": {
+        "2": 34,
+        "3": 4
+      }
+    },
+    "209": {
+      "correct": 23,
+      "incorrect": 7,
+      "total": 30,
+      "gestures": {
+        "0": 7,
+        "1": 6,
+        "2": 12,
+        "3": 5
+      }
+    },
+    "210": {
+      "correct": 15,
+      "incorrect": 1,
+      "total": 16,
+      "gestures": {
+        "1": 6,
+        "2": 5,
+        "3": 5
+      }
+    },
+    "212": {
+      "correct": 20,
+      "incorrect": 4,
+      "total": 24,
+      "gestures": {
+        "0": 6,
+        "1": 6,
+        "2": 6,
+        "3": 6
+      }
+    },
+    "217": {
+      "correct": 22,
+      "incorrect": 8,
+      "total": 30,
+      "gestures": {
+        "0": 9,
+        "1": 8,
+        "2": 6,
+        "3": 7
+      }
+    }
+  },
+  "subject_independent_split_possible": true
+}

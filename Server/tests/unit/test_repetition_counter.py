@@ -114,7 +114,7 @@ class TestSessionFeatureTracker(unittest.TestCase):
         sequence = [
             (0.0, (0.55, 0.5), (0.55, 0.7)),    # 0 deg shoulder, 180 deg elbow
             (400.0, (0.75, 0.3), (0.95, 0.3)),  # 90 deg shoulder, 180 deg elbow
-            (900.0, (0.70, 0.15), (0.85, 0.0)), # ~140 deg shoulder, 180 deg elbow
+            (900.0, (0.60, 0.11), (0.65, -0.08)), # ~166 deg shoulder, 180 deg elbow
             (1300.0, (0.75, 0.3), (0.95, 0.3)), # returning
             (1800.0, (0.55, 0.5), (0.55, 0.7)), # back to start
         ]

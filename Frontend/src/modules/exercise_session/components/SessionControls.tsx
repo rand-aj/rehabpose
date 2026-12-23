@@ -33,11 +33,11 @@ export function SessionControls({
 
       {/* Action buttons */}
       {!isStreaming ? (
-        <button className="btn btn-primary" onClick={onStart}>
+        <button type="button" className="btn btn-primary" onClick={onStart}>
           ▶ Kamerayı Başlat
         </button>
       ) : (
-        <button className="btn btn-danger" onClick={onEnd}>
+        <button type="button" className="btn btn-danger" onClick={onEnd}>
           ■ Seansı Bitir
         </button>
       )}
