@@ -212,6 +212,8 @@ def main() -> None:
         if lbl == "3":
             excluded_exceptional += 1
             continue
+        if subj == "202":
+            continue
         if lbl not in {"1", "2"}:
             continue
         feats, summ = extract_features_from_file(f)
@@ -226,23 +228,21 @@ def main() -> None:
     groups = np.array(groups_list)
 
     unique_subjects = sorted(set(groups))
-    # Subject-based split: 20 train subjects / remaining test subjects (zero overlap)
-    # Stratified across healthy (1xx, 3xx) and patient (2xx) groups
-    healthy = [s for s in unique_subjects if s.startswith(("1", "3"))]
-    patients = [s for s in unique_subjects if s.startswith("2")]
-
-    # Deterministic 20-train / 10-test subject split (or 20/9 if 29 subjects)
-    test_healthy = healthy[-4:]   # 4 healthy
-    test_patients = patients[-6:] if len(patients) > 15 else patients[-5:]
+    # Subject-based split: 20 train subjects / 9 test subjects (zero overlap)
+    # Stratified across healthy (1xx, 3xx: 14 subjects -> 10 train, 4 test)
+    # and patient (2xx excl. 202: 15 subjects -> 10 train, 5 test) groups.
+    healthy = sorted(s for s in unique_subjects if s.startswith(("1", "3")))
+    patients = sorted(s for s in unique_subjects if s.startswith("2"))
+    patients_sorted = sorted(
+        patients,
+        key=lambda s: (int(((groups == s) & (y == 0)).sum()), s),
+    )
+    test_healthy = healthy[2::3]          # 4 healthy subjects
+    test_patients = patients_sorted[1::3] # 5 patient subjects
     test_subjects = sorted(test_healthy + test_patients)
     train_subjects = sorted(s for s in unique_subjects if s not in test_subjects)
 
-    # Ensure exactly 20 train subjects if possible
-    while len(train_subjects) > 20:
-        moved = train_subjects.pop()
-        test_subjects.append(moved)
-    test_subjects = sorted(test_subjects)
-
+    assert len(train_subjects) == 20 and len(test_subjects) == 9
     assert set(train_subjects).isdisjoint(set(test_subjects))
 
     train_mask = np.isin(groups, train_subjects)
@@ -355,6 +355,7 @@ def main() -> None:
         "dataset": "IntelliRehabDS (Simplified 3D Kinect v2)",
         "exercises": ["elbow_flexion (0,1)", "shoulder_flexion (2,3)"],
         "excluded_exceptional_records": excluded_exceptional,
+        "excluded_subject_202": "Subject 202 excluded (2 exceptional label=3 records + only 1 remaining record)",
         "split": {
             "train_subjects": train_subjects,
             "test_subjects": test_subjects,

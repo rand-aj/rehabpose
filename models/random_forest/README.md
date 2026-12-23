@@ -5,30 +5,31 @@ Bu dizin, **IntelliRehabDS** veri kümesindeki 3 boyutlu Kinect v2 iskelet veril
 
 > **Kapsam Notu:** Bu 3B model, canlı 2B MediaPipe tabanlı kural motoru prototipinden bağımsız olarak geliştirilmiş ve değerlendirilmiştir; 2B web kamerası verilerine doğrudan uygulanmaz.
 
-## Veri Kümesi ve Katılımcı Bazlı Ayrım
+## Veri Kümesi ve Katılımcı Bazlı Ayrım (20 / 9)
 - **Kaynak:** `SkeletonData/SkeletonData/Simplified` (kare başına 25 eklem noktası, 3B koordinatlar)
 - **Hedef Egzersizler:** Dirsek Fleksiyonu (`0`: sağ, `1`: sol) ve Omuz Fleksiyonu (`2`: sağ, `3`: sol)
-- **Kullanılabilir Kayıtlar:** `1.229` etiketli tekrar (`2` istisnai/belirsiz `label=3` kaydı hariç tutulmuştur)
-- **Katılımcılar:** Toplam `30` katılımcı, veri sızıntısını önlemek için **sıfır çakışma** ile kişi bazlı ayrılmıştır:
-  - **Eğitim Kümesi:** `20` katılımcı (`921` kayıt: `624` Correct, `297` Incorrect)
-  - **Test Kümesi:** `10` katılımcı (`308` kayıt: `264` Correct, `44` Incorrect)
+- **Hariç Tutulanlar:** `2` istisnai/belirsiz `label=3` kaydı ve yalnızca 1 geçerli kaydı kalan katılımcı **`202`** hariç tutulmuştur.
+- **Kullanılabilir Kayıtlar:** `1.228` etiketli tekrar (`888` Correct, `340` Incorrect)
+- **Katılımcılar:** Toplam `29` katılımcı (`14` sağlıklı, `15` hasta), veri sızıntısını önlemek için **sıfır çakışma** ile kişi bazlı ve dengeli olarak ayrılmıştır:
+  - **Eğitim Kümesi:** `20` katılımcı (`829` kayıt: `610` Correct [%73.6], `219` Incorrect [%26.4])
+  - **Test Kümesi:** `9` katılımcı (`399` kayıt: `278` Correct [%69.7], `121` Incorrect [%30.3])
 
 ## Eğitim ve Hiperparametre Ayarlama
 - **Ön İşleme ve Ayarlama:** Test kümesine hiçbir veri sızıntısı olmaması için yalnızca eğitim kümesi içinde, katılımcı kimliğine (`subject_id`) göre gruplanmış `GroupKFold(n_splits=5)` çapraz doğrulaması ile yapılmıştır.
-- **En İyi Çapraz Doğrulama Macro-F1 (Eğitim):** `0.9298` (`n_estimators=300`, `min_samples_leaf=2`, `max_features='sqrt'`, `class_weight='balanced'`)
+- **En İyi Çapraz Doğrulama Macro-F1 (Eğitim):** `0.7949` (`n_estimators=200`, `max_depth=None`, `min_samples_leaf=1`, `max_features='sqrt'`, `class_weight=None`)
 
-## Bağımsız Test Kümesi Sonuçları
+## Bağımsız Test Kümesi Sonuçları (`n = 399`, `9` katılımcı)
 
 | Model / Referans | Doğruluk (Accuracy) | Macro-F1 | Correct F1 | Incorrect F1 |
 | :--- | :---: | :---: | :---: | :---: |
-| **Random Forest (3B)** | `0.8864` | **`0.7403`** | `0.9351` | `0.5455` |
-| **Çoğunluk Sınıfı Referansı (Majority Class)** | `0.8571` | `0.4615` | `0.9231` | `0.0000` |
-| **Kural Tabanlı 3B Referans** *(eğitimde ayarlandı)* | `0.9026` | `0.7798` | `0.9442` | `0.6154` |
+| **Random Forest (3B)** | `0.9098` | **`0.8956`** | `0.9341` | `0.8571` |
+| **Çoğunluk Sınıfı Referansı (Majority Class)** | `0.6967` | `0.4106` | `0.8213` | `0.0000` |
+| **Kural Tabanlı 3B Referans** *(eğitimde ayarlandı)* | `0.9173` | `0.9041` | `0.9397` | `0.8685` |
 
 **Random Forest Karışıklık Matrisi (Confusion Matrix)** (`satırlar = gerçek [Correct, Incorrect]`, `sütunlar = tahmin`):
 ```text
-[[252,  12],
- [ 23,  21]]
+[[255,  23],
+ [ 13, 108]]
 ```
 
 ## Deneyin Yeniden Üretilmesi
