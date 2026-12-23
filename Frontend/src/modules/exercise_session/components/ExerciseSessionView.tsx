@@ -128,6 +128,7 @@ export function ExerciseSessionView() {
   const handleFrame = useCallback(
     (frame: LiveSessionFrame) => {
       if (frame.error) {
+        sentTimestampsRef.current.shift();
         setError(frame.error);
         return;
       }
@@ -215,6 +216,9 @@ export function ExerciseSessionView() {
 
           const now = performance.now();
           const landmarks = detectPose(video, now);
+          if (sentTimestampsRef.current.length >= 5) {
+            sentTimestampsRef.current.shift();
+          }
           sentTimestampsRef.current.push(now);
           if (landmarks && landmarks.length > 0) {
             drawLandmarks(landmarks);

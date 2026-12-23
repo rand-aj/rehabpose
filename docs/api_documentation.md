@@ -2,20 +2,14 @@
 
 ## 1. Overview
 
-The REHABPOSE backend is built with **FastAPI** (`Backend/app/main.py`) with CORS enabled for the Next.js frontend (`Frontend/`). All API routes are mounted under the `/api` prefix.
-
-> [!NOTE]
-> The backend is currently in active modular development. Below is the distinction between **Implemented** endpoints and **Planned** endpoints corresponding to the existing backend modules in `Backend/app/modules/`.
+The REHABPOSE backend is built with **FastAPI** (`Server/app/main.py`) with CORS enabled for the Next.js frontend (`Frontend/`). REST routes are mounted under the `/api` prefix, and real-time pose/landmark streaming uses WebSocket.
 
 ---
 
-## 2. Implemented Endpoints
+## 2. Implemented REST Endpoints
 
 ### Health Check
-- **Endpoint:** `GET /api/health`
-- **Source:** `Backend/app/api/api_router.py`
-- **Description:** Verifies that the FastAPI backend service is running.
-- **Response (`200 OK`):**
+- **`GET /api/health`** — Verifies that the FastAPI backend service is running.
   ```json
   {
     "status": "success",
@@ -24,21 +18,37 @@ The REHABPOSE backend is built with **FastAPI** (`Backend/app/main.py`) with COR
   }
   ```
 
+### Exercises
+- **`GET /api/exercises`** — Lists supported flexion exercises (`elbow_flexion`, `shoulder_flexion`).
+- **`GET /api/exercises/{exercise_id}`** — Returns metadata, posture instructions, and camera setup guide for an exercise.
+
+### Fixed Thresholds
+- **`GET /api/thresholds`** — Lists default fixed biomechanical threshold configurations.
+- **`GET /api/thresholds/{exercise_id}`** — Returns default fixed thresholds for a specific exercise.
+
+### Pose Validation & Camera Quality
+- **`POST /api/pose/validate`** — Validates incoming 2D landmarks (`LandmarkStreamInput`) for visibility (`>= 0.65`) and required joint presence.
+- **`POST /api/camera/validate-quality`** — Evaluates the 5 camera quality criteria (distance, camera angle, lighting, partial occlusion, landmark visibility) from `CameraQualityRequest`.
+
+### Sessions (Ephemeral In-Memory)
+- **`POST /api/sessions`** — Creates an active session (`exercise_id`, `calibration_mode`: `"fixed" | "personalized"`, `personalized_target_rom_deg`, `physiotherapist_approved`). Personalized mode requires `physiotherapist_approved: true` and a target ROM between `10°` and `180°`.
+- **`GET /api/sessions/{session_id}`** — Returns current session status, calibration progress, repetition count, and frame counts.
+- **`POST /api/sessions/{session_id}/process-landmarks`** — Processes a single landmark frame over HTTP and returns updated kinematic features.
+- **`POST /api/sessions/{session_id}/end`** — Marks the session as completed and resets temporary calibration/quality buffers.
+
+### Results
+- **`GET /api/results/{session_id}`** — Returns aggregated post-session summary (`total_repetitions`, `average_rom_deg`, `average_duration_s`, `calibration_mode`, `target_rom_deg`, `physiotherapist_approved`, `total_frames`, `visibility_warnings_count`, `low_visibility_rejection_rate_pct`, and per-repetition details).
+
+### Evaluation Metrics
+- **`POST /api/metrics/classification`** — Computes accuracy, macro precision/recall/F1, and confusion matrix from `y_true` and `y_pred`.
+- **`POST /api/metrics/mae`** — Computes Mean Absolute Error (MAE) and sample count from `y_true` and `y_pred`.
+
 ---
 
-## 3. Planned Module Endpoints
+## 3. WebSocket Endpoint
 
-The following endpoints correspond to the domain modules already scaffolded in `Backend/app/modules/` and the system workflow defined in the project specification:
-
-| Module | Planned Responsibility | Key Inputs / Outputs |
-| :--- | :--- | :--- |
-| `exercises` | List supported exercises (`elbow_flexion`, `shoulder_flexion`) and their target landmarks/biomechanical rules. | Returns exercise metadata and default fixed thresholds. |
-| `calibration` | Run baseline Personalized ROM calibration for users who cannot reach the target joint angle and store physiotherapist-approved ROM references. | Input: calibration landmark/angle stream + therapist approval; Output: personalized ROM profile. |
-| `fixed_thresholds` | Retrieve or validate standardized fixed angle/ROM thresholds for each exercise. | Output: fixed biomechanical threshold configuration. |
-| `sessions` | Create, manage, and close ephemeral active exercise sessions (in-memory only; no raw video persistence). | Input: selected exercise, evaluation mode (`fixed` or `personalized`); Output: `session_id`. |
-| `camera` & `pose_estimation` | Receive live frames/landmarks, run MediaPipe Pose Landmarker (33 2D landmarks), and check `Landmark Visibility >= 0.65`. | Input: frame/stream; Output: 2D landmarks + visibility warning flag. |
-| `feature_extraction` | Compute joint angles, ROM, movement duration, angular velocity, and compensatory movement indicators. | Input: 2D landmarks; Output: kinematic feature vector. |
-| `rule_based_evaluation` | Run the State Machine and biomechanical rule engine to count repetitions and classify each as `Correct`, `Incorrect`, or `Incomplete`. | Input: kinematic features + active threshold profile; Output: repetition count, class label, error feedback. |
-| `results` | Aggregate post-session summary (total repetitions, average ROM, per-repetition classifications). | Input: `session_id`; Output: anonymized session summary. |
-| `evaluation_metrics` | Compute and report technical performance metrics (`FPS`, `Latency`, `MAE`, `Accuracy`, `Precision`, `Recall`, `Macro-F1`, `Confusion Matrix`). | Output: performance & validation metrics. |
-| `machine_learning` | Offline Random Forest training/evaluation pipeline on IntelliRehabDS 3D skeleton features (`Correct` vs. `Incorrect`). | Input: 3D kinematic features; Output: binary classification & test metrics. |
+- **`WS /ws/session/{session_id}`** — Real-time bidirectional streaming for active sessions.
+  - Accepted JSON message types:
+    - `{"type": "landmarks", "landmarks": [...], "timestamp_ms": ...}` (client-side MediaPipe mode — no raw video sent or stored)
+    - `{"type": "frame", "image_base64": "...", "timestamp_ms": ...}` (optional server-side frame mode)
+  - Returns live telemetry including `status` (`"calibrating" | "active" | "tracking_lost"`), `calibrated`, `latency_ms`, `detected_side`, `landmarks`, and extracted kinematic `features`.

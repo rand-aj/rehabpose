@@ -22,7 +22,6 @@ export function ResultsView() {
 
   useEffect(() => {
     if (!sessionId) {
-      setLoading(false);
       return;
     }
     let active = true;

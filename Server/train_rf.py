@@ -170,7 +170,7 @@ def evaluate_predictions(y_true: np.ndarray, y_pred: np.ndarray) -> dict:
     acc = float(accuracy_score(y_true, y_pred))
     macro_f1 = float(f1_score(y_true, y_pred, average="macro", zero_division=0))
     prec, rec, f1, sup = precision_recall_fscore_support(
-        y_true, y_pred, labels=[1, 0], zero_division=0
+        y_true, y_pred, labels=[1, 0], average=None, zero_division=0
     )
     cm = confusion_matrix(y_true, y_pred, labels=[1, 0]).tolist()
     return {
