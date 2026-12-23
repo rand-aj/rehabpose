@@ -106,7 +106,9 @@ class TestSessionFeatureTracker(unittest.TestCase):
             tracker.update(_make_landmarks(ep, wp), ts)
             for ts, ep, wp in sequence
         ]
-        self.assertEqual(results[-1].repetition_count, 0)
+        self.assertEqual(results[-1].repetition_count, 1)
+        self.assertIsNotNone(results[-1].completed_repetition)
+        self.assertEqual(results[-1].completed_repetition.classification, "Incorrect")
         self.assertFalse(results[1].exercise_match)
 
     def test_completed_shoulder_repetition_with_straight_arm(self):
@@ -138,7 +140,9 @@ class TestSessionFeatureTracker(unittest.TestCase):
             tracker.update(_make_landmarks(ep, wp), ts)
             for ts, ep, wp in sequence
         ]
-        self.assertEqual(results[-1].repetition_count, 0)
+        self.assertEqual(results[-1].repetition_count, 1)
+        self.assertIsNotNone(results[-1].completed_repetition)
+        self.assertEqual(results[-1].completed_repetition.classification, "Incorrect")
         self.assertFalse(results[1].exercise_match)
 
     def test_rejects_too_fast_jitter_movement(self):
