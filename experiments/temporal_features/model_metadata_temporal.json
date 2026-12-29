@@ -1,0 +1,152 @@
+{
+  "experiment": "temporal_features",
+  "created_at_utc": "2026-12-09T17:41:10.002513+00:00",
+  "model_type": "RandomForestClassifier",
+  "best_params": {
+    "n_estimators": 200,
+    "max_depth": 8,
+    "min_samples_leaf": 3,
+    "max_features": "sqrt",
+    "class_weight": "balanced"
+  },
+  "baseline_params": {
+    "n_estimators": 200,
+    "max_depth": 12,
+    "min_samples_leaf": 5,
+    "max_features": "sqrt",
+    "class_weight": "balanced"
+  },
+  "cv_strategy": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42) grouped by SubjectID on training set only",
+  "selection_metric": "macro_f1",
+  "n_features": 1579,
+  "train_samples": 776,
+  "test_samples": 452,
+  "train_subjects": [
+    "101",
+    "102",
+    "103",
+    "104",
+    "105",
+    "106",
+    "201",
+    "203",
+    "205",
+    "207",
+    "209",
+    "211",
+    "213",
+    "214",
+    "216",
+    "217",
+    "303",
+    "304",
+    "305",
+    "307"
+  ],
+  "test_subjects": [
+    "107",
+    "204",
+    "206",
+    "210",
+    "212",
+    "215",
+    "301",
+    "302",
+    "306"
+  ],
+  "gesture_mapping": {
+    "0": "Elbow Flexion (Left)",
+    "1": "Elbow Flexion (Right)",
+    "2": "Shoulder Flexion (Left)",
+    "3": "Shoulder Flexion (Right)"
+  },
+  "label_mapping": {
+    "0": "Incorrect",
+    "1": "Correct"
+  },
+  "train_metrics": {
+    "n_samples": 776,
+    "accuracy": 0.9845,
+    "macro_precision": 0.9724,
+    "macro_recall": 0.9895,
+    "macro_f1": 0.9805,
+    "weighted_f1": 0.9847,
+    "per_class": {
+      "Incorrect": {
+        "label": 0,
+        "precision": 0.9447,
+        "recall": 1.0,
+        "f1": 0.9716,
+        "support": 205
+      },
+      "Correct": {
+        "label": 1,
+        "precision": 1.0,
+        "recall": 0.979,
+        "f1": 0.9894,
+        "support": 571
+      }
+    },
+    "confusion_matrix": [
+      [
+        205,
+        0
+      ],
+      [
+        12,
+        559
+      ]
+    ],
+    "confusion_matrix_labels": [
+      "Incorrect",
+      "Correct"
+    ]
+  },
+  "cv_macro_f1_mean": 0.5785,
+  "cv_macro_f1_std": 0.1905,
+  "test_metrics": {
+    "n_samples": 452,
+    "accuracy": 0.7655,
+    "macro_precision": 0.7507,
+    "macro_recall": 0.6436,
+    "macro_f1": 0.6573,
+    "weighted_f1": 0.7348,
+    "per_class": {
+      "Incorrect": {
+        "label": 0,
+        "precision": 0.7302,
+        "recall": 0.3407,
+        "f1": 0.4646,
+        "support": 135
+      },
+      "Correct": {
+        "label": 1,
+        "precision": 0.7712,
+        "recall": 0.9464,
+        "f1": 0.8499,
+        "support": 317
+      }
+    },
+    "confusion_matrix": [
+      [
+        46,
+        89
+      ],
+      [
+        17,
+        300
+      ]
+    ],
+    "confusion_matrix_labels": [
+      "Incorrect",
+      "Correct"
+    ]
+  },
+  "library_versions": {
+    "python": "3.13.17",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2"
+  }
+}

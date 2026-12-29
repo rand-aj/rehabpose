@@ -1,0 +1,185 @@
+{
+  "rf_params": {
+    "n_estimators": 200,
+    "max_depth": 12,
+    "min_samples_leaf": 5,
+    "max_features": "sqrt",
+    "class_weight": "balanced",
+    "random_state": 42,
+    "n_jobs": -1
+  },
+  "train_metrics": {
+    "n_samples": 108,
+    "accuracy": 0.9537,
+    "macro_precision": 0.9582,
+    "macro_recall": 0.9448,
+    "macro_f1": 0.9506,
+    "weighted_f1": 0.9534,
+    "incorrect_recall": 0.9048,
+    "correct_recall": 0.9848,
+    "per_class": {
+      "Incorrect": {
+        "label": 0,
+        "precision": 0.9744,
+        "recall": 0.9048,
+        "f1": 0.9383,
+        "support": 42
+      },
+      "Correct": {
+        "label": 1,
+        "precision": 0.942,
+        "recall": 0.9848,
+        "f1": 0.963,
+        "support": 66
+      }
+    },
+    "confusion_matrix": [
+      [
+        38,
+        4
+      ],
+      [
+        1,
+        65
+      ]
+    ],
+    "confusion_matrix_labels": [
+      "Incorrect",
+      "Correct"
+    ],
+    "classification_report_text": "              precision    recall  f1-score   support\n\n   Incorrect     0.9744    0.9048    0.9383        42\n     Correct     0.9420    0.9848    0.9630        66\n\n    accuracy                         0.9537       108\n   macro avg     0.9582    0.9448    0.9506       108\nweighted avg     0.9546    0.9537    0.9534       108\n"
+  },
+  "cv_leave_one_subject_out": {
+    "cv_macro_f1_mean": 0.3117,
+    "cv_macro_f1_std": 0.1158,
+    "cv_accuracy_mean": 0.4362,
+    "cv_accuracy_std": 0.2282,
+    "folds": [
+      {
+        "fold": 1,
+        "val_subject": "203",
+        "n_samples": 38,
+        "incorrect_count": 30,
+        "correct_count": 8,
+        "accuracy": 0.3947,
+        "macro_f1": 0.3735,
+        "incorrect_recall": 0.3667,
+        "correct_recall": 0.5,
+        "confusion_matrix": [
+          [
+            11,
+            19
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      {
+        "fold": 2,
+        "val_subject": "209",
+        "n_samples": 30,
+        "incorrect_count": 7,
+        "correct_count": 23,
+        "accuracy": 0.7667,
+        "macro_f1": 0.434,
+        "incorrect_recall": 0.0,
+        "correct_recall": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            23
+          ]
+        ]
+      },
+      {
+        "fold": 3,
+        "val_subject": "210",
+        "n_samples": 16,
+        "incorrect_count": 1,
+        "correct_count": 15,
+        "accuracy": 0.125,
+        "macro_f1": 0.125,
+        "incorrect_recall": 1.0,
+        "correct_recall": 0.0667,
+        "confusion_matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            14,
+            1
+          ]
+        ]
+      },
+      {
+        "fold": 4,
+        "val_subject": "212",
+        "n_samples": 24,
+        "incorrect_count": 4,
+        "correct_count": 20,
+        "accuracy": 0.4583,
+        "macro_f1": 0.3143,
+        "incorrect_recall": 0.0,
+        "correct_recall": 0.55,
+        "confusion_matrix": [
+          [
+            0,
+            4
+          ],
+          [
+            9,
+            11
+          ]
+        ]
+      }
+    ]
+  },
+  "test_metrics": {
+    "n_samples": 122,
+    "accuracy": 0.3361,
+    "macro_precision": 0.168,
+    "macro_recall": 0.5,
+    "macro_f1": 0.2515,
+    "weighted_f1": 0.1691,
+    "incorrect_recall": 0.0,
+    "correct_recall": 1.0,
+    "per_class": {
+      "Incorrect": {
+        "label": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 81
+      },
+      "Correct": {
+        "label": 1,
+        "precision": 0.3361,
+        "recall": 1.0,
+        "f1": 0.5031,
+        "support": 41
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        81
+      ],
+      [
+        0,
+        41
+      ]
+    ],
+    "confusion_matrix_labels": [
+      "Incorrect",
+      "Correct"
+    ],
+    "classification_report_text": "              precision    recall  f1-score   support\n\n   Incorrect     0.0000    0.0000    0.0000        81\n     Correct     0.3361    1.0000    0.5031        41\n\n    accuracy                         0.3361       122\n   macro avg     0.1680    0.5000    0.2515       122\nweighted avg     0.1129    0.3361    0.1691       122\n"
+  }
+}

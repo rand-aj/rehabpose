@@ -1,0 +1,85 @@
+{
+  "experiment": "temporal_features",
+  "created_at_utc": "2026-12-09T17:31:46.173469+00:00",
+  "dataset": "IntelliRehabDS (Simplified)",
+  "data_dir": "models\\random_forest\\SkeletonData\\SkeletonData\\Simplified",
+  "split_file": "data\\processed\\irds_split.json",
+  "total_txt_files_scanned": 2589,
+  "usable_recordings": 1228,
+  "excluded_recordings_total": 1361,
+  "exclusion_breakdown": {
+    "gesture_outside_0_to_3": 1250,
+    "excluded_subject_202": 111
+  },
+  "split_counts": {
+    "train": 776,
+    "test": 452
+  },
+  "class_counts": {
+    "train_label_1": 571,
+    "train_label_0": 205,
+    "test_label_1": 317,
+    "test_label_0": 135
+  },
+  "gesture_counts": {
+    "gesture_0": 258,
+    "gesture_1": 279,
+    "gesture_2": 375,
+    "gesture_3": 316
+  },
+  "gesture_mapping": {
+    "0": "Elbow Flexion (Left)",
+    "1": "Elbow Flexion (Right)",
+    "2": "Shoulder Flexion (Left)",
+    "3": "Shoulder Flexion (Right)"
+  },
+  "label_mapping": {
+    "original_1": "Correct (target=1)",
+    "original_2": "Incorrect (target=0)"
+  },
+  "excluded_labels": [
+    "3"
+  ],
+  "excluded_subjects": [
+    "202"
+  ],
+  "temporal_segmentation": {
+    "method": "numpy.array_split(np.arange(T), 3)",
+    "phases": [
+      "start",
+      "middle",
+      "end"
+    ],
+    "boundary_transition_rule": "Each consecutive delta |frame[t] - frame[t-1]| is computed once and assigned to the phase containing frame t."
+  },
+  "statistics_per_coord_per_phase": [
+    "mean",
+    "std",
+    "min",
+    "max",
+    "first",
+    "last",
+    "mean_abs_frame_delta"
+  ],
+  "n_coords_per_frame": 75,
+  "n_temporal_features": 1575,
+  "n_gesture_ohe_features": 4,
+  "n_total_features": 1579,
+  "posture_used_in_X": false,
+  "metadata_columns": [
+    "recording_id",
+    "subject_id",
+    "split",
+    "gesture_id",
+    "original_label",
+    "target_label",
+    "original_frame_count",
+    "start_phase_frame_count",
+    "middle_phase_frame_count",
+    "end_phase_frame_count",
+    "posture"
+  ],
+  "library_versions": {
+    "numpy": "2.5.5"
+  }
+}

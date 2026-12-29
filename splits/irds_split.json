@@ -1,0 +1,168 @@
+{
+  "dataset": "IntelliRehabDS (Simplified)",
+  "target_gestures": {
+    "0": "Elbow Flexion Left",
+    "1": "Elbow Flexion Right",
+    "2": "Shoulder Flexion Left",
+    "3": "Shoulder Flexion Right"
+  },
+  "label_mapping": {
+    "1": "Correct",
+    "2": "Incorrect"
+  },
+  "excluded_labels": [
+    "3"
+  ],
+  "excluded_subjects": {
+    "202": "Only 1 usable target recording remains after Label=3 (Exceptional) filtering; belongs only to Gesture 3 with 0 Correct recordings and 0 recordings in Gestures 0, 1, 2."
+  },
+  "random_seed": 42,
+  "split_method": "Cohort-stratified (1xx: 5/2, 2xx: 10/5, 3xx: 5/2) subject-level 20/9 split selected with fixed seed 42 to preserve global Correct/Incorrect ratio and ensure all 4 gestures x 2 classes appear in both splits.",
+  "train_subjects": [
+    "101",
+    "104",
+    "105",
+    "106",
+    "107",
+    "203",
+    "204",
+    "205",
+    "206",
+    "207",
+    "209",
+    "210",
+    "212",
+    "213",
+    "217",
+    "301",
+    "303",
+    "304",
+    "305",
+    "306"
+  ],
+  "test_subjects": [
+    "102",
+    "103",
+    "201",
+    "211",
+    "214",
+    "215",
+    "216",
+    "302",
+    "307"
+  ],
+  "summary": {
+    "total_eligible_subjects": 29,
+    "train_subjects_count": 20,
+    "test_subjects_count": 9,
+    "subject_overlap_count": 0,
+    "total_eligible_recordings": 1228,
+    "train": {
+      "total_recordings": 849,
+      "class_distribution": {
+        "Correct_1": 614,
+        "Incorrect_2": 235
+      },
+      "gesture_distribution": {
+        "0": {
+          "Correct_1": 146,
+          "Incorrect_2": 28,
+          "Total": 174
+        },
+        "1": {
+          "Correct_1": 161,
+          "Incorrect_2": 31,
+          "Total": 192
+        },
+        "2": {
+          "Correct_1": 164,
+          "Incorrect_2": 90,
+          "Total": 254
+        },
+        "3": {
+          "Correct_1": 143,
+          "Incorrect_2": 86,
+          "Total": 229
+        }
+      },
+      "posture_distribution": {
+        "chair": {
+          "Correct_1": 233,
+          "Incorrect_2": 111,
+          "Total": 344
+        },
+        "sit": {
+          "Correct_1": 24,
+          "Incorrect_2": 0,
+          "Total": 24
+        },
+        "stand": {
+          "Correct_1": 269,
+          "Incorrect_2": 74,
+          "Total": 343
+        },
+        "wheelchair": {
+          "Correct_1": 88,
+          "Incorrect_2": 50,
+          "Total": 138
+        }
+      }
+    },
+    "test": {
+      "total_recordings": 379,
+      "class_distribution": {
+        "Correct_1": 274,
+        "Incorrect_2": 105
+      },
+      "gesture_distribution": {
+        "0": {
+          "Correct_1": 67,
+          "Incorrect_2": 17,
+          "Total": 84
+        },
+        "1": {
+          "Correct_1": 73,
+          "Incorrect_2": 14,
+          "Total": 87
+        },
+        "2": {
+          "Correct_1": 65,
+          "Incorrect_2": 56,
+          "Total": 121
+        },
+        "3": {
+          "Correct_1": 69,
+          "Incorrect_2": 18,
+          "Total": 87
+        }
+      },
+      "posture_distribution": {
+        "Stand-frame": {
+          "Correct_1": 21,
+          "Incorrect_2": 3,
+          "Total": 24
+        },
+        "chair": {
+          "Correct_1": 72,
+          "Incorrect_2": 0,
+          "Total": 72
+        },
+        "sit": {
+          "Correct_1": 24,
+          "Incorrect_2": 0,
+          "Total": 24
+        },
+        "stand": {
+          "Correct_1": 138,
+          "Incorrect_2": 29,
+          "Total": 167
+        },
+        "wheelchair": {
+          "Correct_1": 19,
+          "Incorrect_2": 73,
+          "Total": 92
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "method": "sklearn.model_selection.train_test_split on unique SubjectIDs (test_size=2, stratified by subject majority class, random_state=42)",
+  "random_seed": 42,
+  "train_subjects": [
+    "203",
+    "209",
+    "210",
+    "212"
+  ],
+  "test_subjects": [
+    "201",
+    "217"
+  ],
+  "train_recordings": 108,
+  "train_correct": 66,
+  "train_incorrect": 42,
+  "test_recordings": 122,
+  "test_correct": 41,
+  "test_incorrect": 81
+}

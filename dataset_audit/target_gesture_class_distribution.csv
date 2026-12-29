@@ -1,0 +1,5 @@
+GestureID,ExerciseName,Correct_1,Incorrect_2,Total,Incorrect_Pct
+0,Elbow Flexion Left,213,45,258,17.44
+1,Elbow Flexion Right,234,45,279,16.13
+2,Shoulder Flexion Left,229,146,375,38.93
+3,Shoulder Flexion Right,212,105,317,33.12

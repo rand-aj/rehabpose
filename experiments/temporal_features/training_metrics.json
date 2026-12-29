@@ -1,0 +1,352 @@
+{
+  "baseline": {
+    "params": {
+      "n_estimators": 200,
+      "max_depth": 12,
+      "min_samples_leaf": 5,
+      "max_features": "sqrt",
+      "class_weight": "balanced"
+    },
+    "train_metrics": {
+      "n_samples": 776,
+      "accuracy": 0.9807,
+      "macro_precision": 0.967,
+      "macro_recall": 0.9853,
+      "macro_f1": 0.9756,
+      "weighted_f1": 0.9809,
+      "per_class": {
+        "Incorrect": {
+          "label": 0,
+          "precision": 0.9358,
+          "recall": 0.9951,
+          "f1": 0.9645,
+          "support": 205
+        },
+        "Correct": {
+          "label": 1,
+          "precision": 0.9982,
+          "recall": 0.9755,
+          "f1": 0.9867,
+          "support": 571
+        }
+      },
+      "confusion_matrix": [
+        [
+          204,
+          1
+        ],
+        [
+          14,
+          557
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "Incorrect",
+        "Correct"
+      ]
+    },
+    "cv_summary": {
+      "cv_macro_f1_mean": 0.5587,
+      "cv_macro_f1_std": 0.1819,
+      "cv_accuracy_mean": 0.725,
+      "cv_accuracy_std": 0.1329
+    },
+    "cv_folds": [
+      {
+        "fold": 1,
+        "val_subjects": [
+          "201",
+          "304",
+          "307"
+        ],
+        "n_samples": 163,
+        "incorrect_count": 73,
+        "correct_count": 90,
+        "accuracy": 0.8896,
+        "macro_f1": 0.8896,
+        "confusion_matrix": [
+          [
+            73,
+            0
+          ],
+          [
+            18,
+            72
+          ]
+        ]
+      },
+      {
+        "fold": 2,
+        "val_subjects": [
+          "102",
+          "203",
+          "217",
+          "305"
+        ],
+        "n_samples": 153,
+        "incorrect_count": 38,
+        "correct_count": 115,
+        "accuracy": 0.6144,
+        "macro_f1": 0.479,
+        "confusion_matrix": [
+          [
+            8,
+            30
+          ],
+          [
+            29,
+            86
+          ]
+        ]
+      },
+      {
+        "fold": 3,
+        "val_subjects": [
+          "104",
+          "207",
+          "214",
+          "303"
+        ],
+        "n_samples": 151,
+        "incorrect_count": 52,
+        "correct_count": 99,
+        "accuracy": 0.5298,
+        "macro_f1": 0.3703,
+        "confusion_matrix": [
+          [
+            2,
+            50
+          ],
+          [
+            21,
+            78
+          ]
+        ]
+      },
+      {
+        "fold": 4,
+        "val_subjects": [
+          "103",
+          "105",
+          "209",
+          "216"
+        ],
+        "n_samples": 151,
+        "incorrect_count": 20,
+        "correct_count": 131,
+        "accuracy": 0.7748,
+        "macro_f1": 0.6051,
+        "confusion_matrix": [
+          [
+            9,
+            11
+          ],
+          [
+            23,
+            108
+          ]
+        ]
+      },
+      {
+        "fold": 5,
+        "val_subjects": [
+          "101",
+          "106",
+          "205",
+          "211",
+          "213"
+        ],
+        "n_samples": 158,
+        "incorrect_count": 22,
+        "correct_count": 136,
+        "accuracy": 0.8165,
+        "macro_f1": 0.4495,
+        "confusion_matrix": [
+          [
+            0,
+            22
+          ],
+          [
+            7,
+            129
+          ]
+        ]
+      }
+    ]
+  },
+  "tuned_best": {
+    "params": {
+      "n_estimators": 200,
+      "max_depth": 8,
+      "min_samples_leaf": 3,
+      "max_features": "sqrt",
+      "class_weight": "balanced"
+    },
+    "train_metrics": {
+      "n_samples": 776,
+      "accuracy": 0.9845,
+      "macro_precision": 0.9724,
+      "macro_recall": 0.9895,
+      "macro_f1": 0.9805,
+      "weighted_f1": 0.9847,
+      "per_class": {
+        "Incorrect": {
+          "label": 0,
+          "precision": 0.9447,
+          "recall": 1.0,
+          "f1": 0.9716,
+          "support": 205
+        },
+        "Correct": {
+          "label": 1,
+          "precision": 1.0,
+          "recall": 0.979,
+          "f1": 0.9894,
+          "support": 571
+        }
+      },
+      "confusion_matrix": [
+        [
+          205,
+          0
+        ],
+        [
+          12,
+          559
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "Incorrect",
+        "Correct"
+      ]
+    },
+    "cv_summary": {
+      "cv_macro_f1_mean": 0.5785,
+      "cv_macro_f1_std": 0.1905,
+      "cv_accuracy_mean": 0.7267,
+      "cv_accuracy_std": 0.1316
+    },
+    "cv_folds": [
+      {
+        "fold": 1,
+        "val_subjects": [
+          "201",
+          "304",
+          "307"
+        ],
+        "n_samples": 163,
+        "incorrect_count": 73,
+        "correct_count": 90,
+        "accuracy": 0.9018,
+        "macro_f1": 0.9018,
+        "confusion_matrix": [
+          [
+            73,
+            0
+          ],
+          [
+            16,
+            74
+          ]
+        ]
+      },
+      {
+        "fold": 2,
+        "val_subjects": [
+          "102",
+          "203",
+          "217",
+          "305"
+        ],
+        "n_samples": 153,
+        "incorrect_count": 38,
+        "correct_count": 115,
+        "accuracy": 0.6144,
+        "macro_f1": 0.479,
+        "confusion_matrix": [
+          [
+            8,
+            30
+          ],
+          [
+            29,
+            86
+          ]
+        ]
+      },
+      {
+        "fold": 3,
+        "val_subjects": [
+          "104",
+          "207",
+          "214",
+          "303"
+        ],
+        "n_samples": 151,
+        "incorrect_count": 52,
+        "correct_count": 99,
+        "accuracy": 0.543,
+        "macro_f1": 0.3767,
+        "confusion_matrix": [
+          [
+            2,
+            50
+          ],
+          [
+            19,
+            80
+          ]
+        ]
+      },
+      {
+        "fold": 4,
+        "val_subjects": [
+          "103",
+          "105",
+          "209",
+          "216"
+        ],
+        "n_samples": 151,
+        "incorrect_count": 20,
+        "correct_count": 131,
+        "accuracy": 0.8212,
+        "macro_f1": 0.6815,
+        "confusion_matrix": [
+          [
+            12,
+            8
+          ],
+          [
+            19,
+            112
+          ]
+        ]
+      },
+      {
+        "fold": 5,
+        "val_subjects": [
+          "101",
+          "106",
+          "205",
+          "211",
+          "213"
+        ],
+        "n_samples": 158,
+        "incorrect_count": 22,
+        "correct_count": 136,
+        "accuracy": 0.7532,
+        "macro_f1": 0.4535,
+        "confusion_matrix": [
+          [
+            1,
+            21
+          ],
+          [
+            18,
+            118
+          ]
+        ]
+      }
+    ]
+  }
+}

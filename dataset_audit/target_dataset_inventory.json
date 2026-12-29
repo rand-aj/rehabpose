@@ -1,0 +1,147 @@
+{
+  "total_original_recordings": 2589,
+  "gesture_0_3_before_label_filter": 1231,
+  "total_retained_recordings": 1229,
+  "total_excluded_recordings": 1360,
+  "exclusion_breakdown": {
+    "Non-target gesture (GestureID=4)": 277,
+    "Non-target gesture (GestureID=5)": 257,
+    "Non-target gesture (GestureID=6)": 260,
+    "Non-target gesture (GestureID=7)": 274,
+    "Non-target gesture (GestureID=8)": 290,
+    "Non-target label (Label=3 Exceptional)": 2
+  },
+  "original_subjects": 30,
+  "retained_subjects_count": 30,
+  "retained_subject_ids": [
+    "101",
+    "102",
+    "103",
+    "104",
+    "105",
+    "106",
+    "107",
+    "201",
+    "202",
+    "203",
+    "204",
+    "205",
+    "206",
+    "207",
+    "209",
+    "210",
+    "211",
+    "212",
+    "213",
+    "214",
+    "215",
+    "216",
+    "217",
+    "301",
+    "302",
+    "303",
+    "304",
+    "305",
+    "306",
+    "307"
+  ],
+  "dropped_subjects": [],
+  "overall_class_distribution": {
+    "Correct_1": 888,
+    "Incorrect_2": 341
+  },
+  "gesture_distribution": {
+    "0": {
+      "name": "Elbow Flexion Left",
+      "Correct_1": 213,
+      "Incorrect_2": 45,
+      "Total": 258
+    },
+    "1": {
+      "name": "Elbow Flexion Right",
+      "Correct_1": 234,
+      "Incorrect_2": 45,
+      "Total": 279
+    },
+    "2": {
+      "name": "Shoulder Flexion Left",
+      "Correct_1": 229,
+      "Incorrect_2": 146,
+      "Total": 375
+    },
+    "3": {
+      "name": "Shoulder Flexion Right",
+      "Correct_1": 212,
+      "Incorrect_2": 105,
+      "Total": 317
+    }
+  },
+  "posture_distribution": {
+    "Stand-frame": {
+      "Correct_1": 21,
+      "Incorrect_2": 3,
+      "Total": 24
+    },
+    "chair": {
+      "Correct_1": 305,
+      "Incorrect_2": 111,
+      "Total": 416
+    },
+    "sit": {
+      "Correct_1": 48,
+      "Incorrect_2": 0,
+      "Total": 48
+    },
+    "stand": {
+      "Correct_1": 407,
+      "Incorrect_2": 104,
+      "Total": 511
+    },
+    "wheelchair": {
+      "Correct_1": 107,
+      "Incorrect_2": 123,
+      "Total": 230
+    }
+  },
+  "subject_class_groups": {
+    "both_classes_count": 16,
+    "both_classes_subjects": [
+      "105",
+      "201",
+      "203",
+      "204",
+      "205",
+      "206",
+      "207",
+      "209",
+      "210",
+      "211",
+      "212",
+      "213",
+      "214",
+      "215",
+      "216",
+      "217"
+    ],
+    "correct_only_count": 13,
+    "correct_only_subjects": [
+      "101",
+      "102",
+      "103",
+      "104",
+      "106",
+      "107",
+      "301",
+      "302",
+      "303",
+      "304",
+      "305",
+      "306",
+      "307"
+    ],
+    "incorrect_only_count": 1,
+    "incorrect_only_subjects": [
+      "202"
+    ]
+  }
+}

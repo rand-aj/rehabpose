@@ -49,17 +49,18 @@ class TestMLAndCalibrationModes(unittest.TestCase):
 
     def test_random_forest_service_loads_and_predicts(self):
         repo_root = Path(__file__).resolve().parents[3]
-        model_path = repo_root / "models" / "random_forest" / "trained" / "random_forest.joblib"
-        meta_path = repo_root / "models" / "random_forest" / "metadata" / "model_metadata.json"
+        model_path = repo_root / "evaluation" / "final_model.joblib"
         self.assertTrue(model_path.exists())
-        self.assertTrue(meta_path.exists())
 
-        meta = json.loads(meta_path.read_text(encoding="utf-8"))
-        svc = RandomForestService(model_path=model_path, metadata_path=meta_path)
-        pred = svc.predict_features([0.0] * len(meta["feature_names"]))
-        self.assertIn(pred.label, ("Correct", "Incorrect"))
-        self.assertGreaterEqual(pred.confidence, 0.0)
-        self.assertLessEqual(pred.confidence, 1.0)
+        svc = RandomForestService(model_path=model_path)
+        info = svc.get_model_info()
+        self.assertTrue(info.loaded)
+        self.assertEqual(info.num_features, 80)
+
+        pred = svc.predict([0.0] * info.num_features)
+        self.assertIn(pred.label_name, ("Correct", "Incorrect"))
+        self.assertGreaterEqual(pred.prob_correct, 0.0)
+        self.assertLessEqual(pred.prob_correct, 1.0)
 
 
 if __name__ == "__main__":

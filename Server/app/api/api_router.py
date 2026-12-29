@@ -6,6 +6,7 @@ from app.core.dependencies import (
     exercise_service,
     metrics_service,
     pose_service,
+    random_forest_service,
     results_service,
     session_service,
     threshold_service,
@@ -24,6 +25,11 @@ from app.modules.evaluation_metrics.models.metric_result import (
 )
 from app.modules.exercises.models.exercise_definition import ExerciseDefinition
 from app.modules.fixed_thresholds.models.threshold_config import ThresholdConfig
+from app.modules.machine_learning.models.prediction import (
+    MLModelInfo,
+    MLPredictionRequest,
+    MLPredictionResponse,
+)
 from app.modules.pose_estimation.models.landmark import (
     Landmark2D,
     PoseEstimationResult,
@@ -191,5 +197,26 @@ def compute_classification_metrics(request: ClassificationMetricsRequest):
 def compute_mae(request: MAERequest):
     try:
         return metrics_service.compute_mae(y_true=request.y_true, y_pred=request.y_pred)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+# --- Machine Learning (Offline Stage 8 Random Forest) ---
+@api_router.get("/ml/model-info", response_model=MLModelInfo)
+def get_ml_model_info():
+    try:
+        return random_forest_service.get_model_info()
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
+
+
+@api_router.post("/ml/predict", response_model=MLPredictionResponse)
+def predict_ml_movement(request: MLPredictionRequest):
+    try:
+        return random_forest_service.predict(request.features)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
